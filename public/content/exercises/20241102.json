@@ -1,0 +1,95 @@
+{
+  "id": "20241102",
+  "mediaUrl": "audio/20241102.mp3",
+  "sources": [
+    "https://smotrim.ru/audio/2805290"
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of the special register of popular authors created by Roskomnadzor?",
+      "choices": [
+        "To eliminate the requirement for channel owners to disclose their identities",
+        "To provide financial support to popular social media influencers",
+        "To limit the use of social networks for advertising purposes",
+        "To ensure accountability and reduce the spread of criminal activity online"
+      ],
+      "correctChoice": 3
+    },
+    {
+      "prompt": "Which of the following is NOT a requirement for channel owners registering with Roskomnadzor?",
+      "choices": [
+        "Indicating whether the channel is owned by an individual or legal entity",
+        "Providing a link to their personal social media profile",
+        "Submitting the IP address of the device from which the channel is operated",
+        "Including their last name, first name, and patronymic if they are self-employed"
+      ],
+      "correctChoice": 1
+    },
+    {
+      "prompt": "What consequence do channels face if they are not included in the Roskomnadzor register?",
+      "choices": [
+        "They can continue operating without restrictions",
+        "They will be able to place advertisements and accept donations",
+        "They will be blocked by social networks upon request from Roskomnadzor",
+        "They will receive a warning from the government"
+      ],
+      "correctChoice": 2
+    },
+    {
+      "prompt": "What marking will social networks use to indicate that a channel or page is included in the Roskomnadzor register?",
+      "choices": [
+        "Verified",
+        "Registered",
+        "A+",
+        "Approved"
+      ],
+      "correctChoice": 2
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "О создании специального реестра популярных авторов говорили давно. Роскомнадзор считает, что с анонимностью стоит бороться, потому что она развязывает руки преступникам. И с этого дня каждый владелец канала в соцсетях из перечня Роскомнадзора, у кого в любой из сетей или мессенджере больше 10 тысяч подписчиков, не суммарно, а именно в каждой по-отдельности, должен пройти регистрацию в специальном реестре. Причем под аудиторией понимается количество подписчиков, включая ботов и удалённые аккаунты.",
+      "translation": "The creation of a special register of popular authors has been discussed for a long time. Roskomnadzor believes that anonymity should be fought because it unties the hands of criminals. And from this day on, every owner of a channel in social networks from the Roskomnadzor list, who has more than 10 thousand subscribers in any of the networks or messengers, not in total, but in each separately, must register in a special register. Moreover, the audience is understood as the number of subscribers, including bots and deleted accounts."
+    },
+    {
+      "transcript": "Требование распространяется на страницы или каналы в соцсетях и мессенджерах исключительно из списка, в который входят: Telegram, ВКонтакте, Одноклассники, Х, TikTok, Likee, LiveJournal, Пикабу, Pinterest, Дзен, RUTUBE, YouTube, Twitch, Discord, Yappy.",
+      "translation": "The requirement applies to pages or channels in social networks and messengers exclusively from the list, which includes: Telegram, VKontakte, Odnoklassniki, X, TikTok, Likee, LiveJournal, Pikabu, Pinterest, Zen, RUTUBE, YouTube, Twitch, Discord, Yappy."
+    },
+    {
+      "transcript": "Если аудитория пока меньше, но после 1 ноября этого года вырастет, то подать сведения нужно в срок до 10 рабочих дней. По информации Роскомнадзора, это можно будет сделать, через электронную форму на сайте организации, либо через Госуслуги или с помощью чат-бота в социальной сети.",
+      "translation": "If the audience is smaller for now, but will grow after November 1 of this year, then the information must be submitted within 10 working days. According to Roskomnadzor, this can be done through an electronic form on the organization's website, or through State Services, or using a chat bot on a social network."
+    },
+    {
+      "transcript": "В сведениях нужно указать – название страницы, дать ссылку на нее, и пояснить физическое лицо владеет каналом, или юридическое. Самозанятые должны указать свою фамилию имя и отчество. Индивидуальные предприниматели дополнительно ОГРН, а юрлица полное и сокращенное наименование вместе с ОГРН. Нерезиденты указывают страну проживания или регистрации и данные идентификатора в этой стране.",
+      "translation": "The information must indicate the name of the page, provide a link to it, and clarify whether the channel is owned by an individual or a legal entity. Self-employed individuals must indicate their last name, first name, and patronymic. Individual entrepreneurs must also indicate their OGRN, and legal entities must indicate their full and abbreviated name along with their OGRN. Non-residents indicate their country of residence or registration and their identification data in that country."
+    },
+    {
+      "transcript": "Кроме того, нужно будет указать номер телефона, на который регистрировалась страница, и ip-адрес устройства с которого она ведется.",
+      "translation": "In addition, you will need to indicate the phone number to which the page was registered and the IP address of the device from which it is being run."
+    },
+    {
+      "transcript": "После получения заявки Роскомнадзор присваивает ей регистрационный номер. Владелец канала или страницы должен разместить этот номер в описании своей страницы в течение двух рабочих дней с момента его получения.",
+      "translation": "After receiving the application, Roskomnadzor assigns it a registration number. The owner of the channel or page must place this number in the description of their page within two working days of receiving it."
+    },
+    {
+      "transcript": "Затем ведомство проверяет достоверность сведений, предоставленных владельцем, в течение семи рабочих дней после получения заявки. По истечении этого срока Роскомнадзор уведомляет владельца о включении в реестр в течение трёх рабочих дней со дня принятия решения. Одновременно владельцу направляется уникальная ссылка, по которой пользователи соцсети могут автоматически перейти к реестру и проверить наличие или отсутствие в нём названия и/или указателя персональной страницы. Эти данные отправляются через личный кабинет владельца социальной сети, размещённый на официальном сайте РКН, или по адресу электронной почты. В завершение социальная сеть, в которой зарегистрирован канал или персональная страница, отмечает их знаком 'А+'.",
+      "translation": "The agency then verifies the accuracy of the information provided by the owner within seven working days of receiving the application. Upon expiration of this period, Roskomnadzor notifies the owner of inclusion in the register within three working days from the date of the decision. At the same time, the owner is sent a unique link, by which social network users can automatically go to the register and check the presence or absence of the name and/or index of the personal page in it. This data is sent through the personal account of the social network owner, posted on the official website of RKN, or by email. Finally, the social network in which the channel or personal page is registered marks them with the 'A+' sign."
+    },
+    {
+      "transcript": "Если публичный канал присутствует в указанном реестре, то он сможет размещать рекламу российских компаний и принимать донаты или другие пожертвования от пользователей. В противном же случае паблик осуществлять такую деятельность не сможет, к тому же другим нельзя будет репостить сообщения канала. Кроме того, владелец социальной сети, в которой зарегистрирован не включенный в реестр канал/страница, обязан будет по требованию РКН в течение 1 суток его заблокировать.",
+      "translation": "If the public channel is present in the specified register, then it will be able to place advertisements of Russian companies and accept donations or other contributions from users. Otherwise, the public will not be able to carry out such activities, in addition, others will not be able to repost the channel's messages. In addition, the owner of the social network in which the channel/page not included in the register is registered will be obliged to block it within 24 hours at the request of RKN."
+    },
+    {
+      "transcript": "По мнению Роскомнадзора, после введения новых правил те, кто распространяет ложную информацию в интернете, не опасаясь ответственности, больше не смогут это делать. Пользователи будут видеть, что канал не имеет соответствующей маркировки, а значит, может быть потенциально опасным. Доверие к информации, распространяемой такими каналами, скорее всего, снизится. В идеале подобные каналы должны блокироваться, поскольку все честные и законопослушные владельцы крупных ресурсов будут включены в перечень РКН и продолжат работать легально, считают в Роскомнадзоре.",
+      "translation": "According to Roskomnadzor, after the introduction of the new rules, those who spread false information on the Internet without fear of liability will no longer be able to do so. Users will see that the channel does not have the appropriate marking, and therefore can be potentially dangerous. Trust in the information distributed by such channels will most likely decrease. Ideally, such channels should be blocked, since all honest and law-abiding owners of large resources will be included in the RKN list and will continue to work legally, Roskomnadzor believes."
+    },
+    {
+      "transcript": "Новые правила также касаются тех, у кого нет аудитории более 10 тысяч человек. Экспертам, наставникам, онлайн-школам и обычным пользователям запрещено сотрудничать с владельцами каналов или персональных страниц, которые не включены в перечень РКН. Им нельзя ни распространять их информацию, ни размещать рекламу на таких страницах.",
+      "translation": "The new rules also apply to those who do not have an audience of more than 10 thousand people. Experts, mentors, online schools and ordinary users are prohibited from cooperating with the owners of channels or personal pages that are not included in the RKN list. They are not allowed to distribute their information or place advertisements on such pages."
+    },
+    {
+      "transcript": "Те, кто будет включён в реестр, будут обязаны соблюдать законодательство о маркировке рекламы.. Они не должны будут распространять на канале/странице противоправную, недостоверную, запрещенную информацию, и соблюдать иные требования законодательства о рекламе, информации, персональных данных.",
+      "translation": "Those who will be included in the register will be required to comply with the legislation on advertising labeling. They will not have to distribute illegal, unreliable, prohibited information on the channel/page, and comply with other requirements of the legislation on advertising, information, personal data."
+    }
+  ]
+}

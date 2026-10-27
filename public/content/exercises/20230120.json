@@ -1,0 +1,47 @@
+{
+  "id": "20230120",
+  "mediaUrl": "audio/20230120.mp3",
+  "sources": [
+    "https://ru.euronews.com/2023/01/19/france-strike"
+  ],
+  "questions": [
+    {
+      "prompt": "What caused the day of strikes and protests?",
+      "choices": [
+        "Outrage over inadequate public services",
+        "Labor unions supported the activity",
+        "Housing for retirees was too expensive",
+        "Increased demand for pension reform"
+      ],
+      "correctChoice": 1
+    },
+    {
+      "prompt": "According to the report what did some workers do?",
+      "choices": [
+        "Call for an official to resign",
+        "Refuse to operate equipment",
+        "Reduce production levels",
+        "Play music at factories"
+      ],
+      "correctChoice": 2
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Четверг во Франции стал днём забастовок и протестов, нарушена работа транспорта и учебных заведений по всей стране: возмущение вызвано объявленной пенсионной реформой. Французские профсоюзы на этот раз выступают единым фронтом - как и много лет назад, когда пенсионный возраст был повышен с 60 до 62 лет.",
+      "translation": "Thursday in France was the day of strikes and protests, the work of transport and educational institutions throughout the country was violated: indignation was caused by the declared pension reform. This time French trade unions are a united front - like many years ago, when the retirement age was increased from 60 to 62 years."
+    },
+    {
+      "transcript": "Сейчас правительством президента Эммануэля Макрона повышает возраста выхода на заслуженный отдых с 62 до 64 лет и увеличивает число квартальных взносов, необходимых для получения полной пенсии.",
+      "translation": "Now the Government of President Emmanuel Macron increases the age of entering a well -deserved rest from 62 to 64 years and increases the number of quarterly contributions necessary to receive a full pension."
+    },
+    {
+      "transcript": "Мы должны признать исключительный характер профсоюзного единства, которое даёт нам значительную силу. Между нами нет разногласий по этому вопросу. Такое происходит впервые за последние 15-20 лет.",
+      "translation": "We must recognize the exceptional nature of the trade union unity that gives us significant power. There are no disagreements between us on this issue. This happens for the first time in 15-20 years."
+    },
+    {
+      "transcript": "Забастовки парализовали большую часть общественного транспорта в столице Париже и значительную часть поездов по всей стране. Бастующие работники государственного поставщика электроэнергии EDF заявили, что снизили выработку электроэнергии. Общественные радиостанции вместо сводки новостей заполняли эфир музыкой.",
+      "translation": "Strikes paralyzed most of public transport in the capital of Paris and a significant part of trains across the country. The striking employees of the State Electricity Supplier EDF said they reduced the production of electricity. Public radio stations, instead of news reports, filled the air with music."
+    }
+  ]
+}

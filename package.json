@@ -1,0 +1,30 @@
+{
+  "name": "listening-practice",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate-content && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "import-legacy": "node --experimental-strip-types scripts/import-legacy.ts",
+    "validate-content": "node --experimental-strip-types scripts/validate-content.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}

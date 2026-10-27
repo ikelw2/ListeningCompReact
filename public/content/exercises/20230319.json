@@ -1,0 +1,71 @@
+{
+  "id": "20230319",
+  "mediaUrl": "audio/20230319.mp3",
+  "sources": [
+    "https://rus.lsm.lv/statja/novosti/samoupravlenija/18.03.2023-podana-peticiya-protiv-ubiistva-rizskix-bobrov.a501324/"
+  ],
+  "questions": [
+    {
+      "prompt": "How many beavers's 'days are numbered'?",
+      "choices": [
+        "Thousands",
+        "About a hundred",
+        "One family of two or three",
+        "None, now that the initiative has passed"
+      ],
+      "correctChoice": 1
+    },
+    {
+      "prompt": "Which statement would the man most likely agree with?",
+      "choices": [
+        "It makes more financial sense to coexist with the animals, than kill them",
+        "Attempting to defend the city against beaver damage is pointless",
+        "By letting older beavers live, younger beavers will avoid entering the habitat",
+        "The city may have to pay more to clean up after the beavers"
+      ],
+      "correctChoice": 3
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Не убивать рижских бобров. Инициатива с таким призывом набрала необходимое количество подписей на портале Manabalss.lv. Теперь ее рассмотрит Рижская дума. Чем провинились животные?",
+      "translation": "Do not kill Riga beavers. The initiative with such an appeal has gained the required number of signatures on the portal Manabalss.lv. Now the Riga thought will consider it. What is wrong with the animals?"
+    },
+    {
+      "transcript": "Рижское самоуправление решило убить около сотни столичных бобров. Об этом в думе сообщили в конце февраля, и уже даже наняли охотника. Причина — бобры наносят ущерб зеленым насаждениям и имуществу, как городскому, так и частному. Вот, например, в центральном парке деревья огородили сетками, чтобы бобры до них не добрались. Но в данном случае сетка оказалась для них не преградой, и бобры все равно поели.",
+      "translation": "The Riga self-government decided to kill about a hundred of the capital's beavers. This was reported in the Duma at the end of February, and a hunter was already hired. The reason is that beavers cause damage to green spaces and property, both urban and private. For example, in the central park, trees were fenced with nets so that beavers would not get to them. But in this case, the net was not an obstacle for them, and the beavers ate anyway."
+    },
+    {
+      "transcript": "Впрочем, бобров, обитающих в Городском канале, Рижская дума убивать не планирует — а даже подкармливает их ветками. Здесь за ними уже несколько лет присматривают специалисты Рижского зоопарка. По их наблюдениям, тут обитает спокойная семья из двух или трех животных.",
+      "translation": "However, the Riga City Council does not plan to kill the beavers that live in the City Canal, and even feeds them with branches. Here, specialists from the Riga Zoo have been looking after them for several years now. According to their observations, a calm family of two or three animals lives here."
+    },
+    {
+      "transcript": "А вот дни остальных городских бобров, похоже, сочтены. Поэтому в их защиту появилась инициатива на портале Manabalss.lv. И уже собрано нужное количество голосов, гооврит автор петиции Георгий Яковлев.",
+      "translation": "But the days of the rest of the city's beavers seem to be numbered. Therefore, an initiative appeared on the Manabalss.lv portal in their defense. And the required number of votes has already been collected, says the author of the petition, Georgy Yakovlev."
+    },
+    {
+      "transcript": "Это Юглский лес. Да, оно мешает здесь — людям перегородило дорожку упавшее дерево. Но бобр живет, это его жизнь. Он сейчас питается, у него нет свежей травки. Он будет этим питаться — будет валить деревья, чтоб поесть кору. Нужно вместе сосуществовать с природой. Бессмысленно убивать бобров, потому что придут новые бобры на их место! Бобры всегда ищут развитие своей территории, молодые уходят искать новое место. И они обязательно займут место старых, которых уничтожат.",
+      "translation": "This is the Jugla forest. Yes, it interferes here - a fallen tree blocked the path for people. But the beaver lives, this is his life. He's eating now, he doesn't have fresh grass. He will feed on it - he will cut down trees to eat the bark. We need to coexist with nature. It is pointless to kill beavers, because new beavers will come to take their place! Beavers are always looking for the development of their territory, the young leave to look for a new place. And they will definitely take the place of the old ones, which they will destroy."
+    },
+    {
+      "transcript": "Надо тщательно следить за окружающей средой и регулярно очищать водоемы, говорит автор инициативы.",
+      "translation": "It is necessary to carefully monitor the environment and regularly clean water bodies, says the author of the initiative."
+    },
+    {
+      "transcript": "Да, это сложно, может, более хлопотно, сейчас, может, это дороже в связи с удорожанием. Но я не вижу смысла их просто убивать. Охотники и так каждый год убивают, наверное, тысячу бобров в Латвии. На их место возвращаются другие, которые рождаются, — сказал Яковлев.",
+      "translation": "Yes, it’s difficult, maybe more troublesome, now, maybe it’s more expensive due to the rise in price. But I don't see the point in just killing them. Hunters kill probably a thousand beavers every year in Latvia anyway. Others who are born are returning in their place, said Yakovlev."
+    },
+    {
+      "transcript": "Дальше инициатива будет передана Рижской думе, сказал ее представитель Мартиньш Вилемсонс:",
+      "translation": "Further, the initiative will be transferred to the Riga City Council, said its representative Mārtiņš Vilemsons:"
+    },
+    {
+      "transcript": "Когда Рижская дума получит эту инициативу, она оценит ее в соответствии с законом. Скорее всего, Рижская дума решит передать эту инициативу специалистам, которые рассмотрят возможные альтернативные варианты. А затем будет принято решение.",
+      "translation": "When the Riga City Council receives this initiative, it will evaluate it in accordance with the law. Most likely, the Riga City Council will decide to transfer this initiative to specialists who will consider possible alternative options. And then a decision will be made."
+    },
+    {
+      "transcript": "Я очень благодарен всем людям, которые уже подписались за нашу инициативу, моим единомышленникам, которые рассылали письма в общ. организации по защите животных. Если все люди будут подписываться, они выразят свое отношение к природе, к тому, любят ли они природу, важна ли она для них. Животные не виноваты, они хотят жить, и человек должен сосуществовать вместе с ними, — сказал Георгий Яковлев.",
+      "translation": "I am very grateful to all the people who have already signed up for our initiative, my like-minded people who sent letters to the community. animal welfare organizations. If all people will sign, they will express their attitude to nature, to whether they love nature, whether it is important to them. Animals are not to blame, they want to live, and man must coexist with them, said Georgy Yakovlev."
+    }
+  ]
+}

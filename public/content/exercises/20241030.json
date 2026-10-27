@@ -1,0 +1,87 @@
+{
+  "id": "20241030",
+  "mediaUrl": "audio/20241030.mp3",
+  "sources": [
+    "https://smotrim.ru/audio/2805020"
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main subject of the essay?",
+      "choices": [
+        "A political rally supporting Biden",
+        "A humorous portrayal of Trump's campaign tactics",
+        "A detailed analysis of Biden's political career",
+        "The impact of social media on presidential campaigns"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "How does Trump respond to Biden's comments about Republican voters?",
+      "choices": [
+        "He ignores them entirely",
+        "He uses them to rally support",
+        "He publicly apologizes",
+        "He changes the subject to the economy"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "What absurd incident involving Biden is mentioned in the essay?",
+      "choices": [
+        "He mistakenly endorsed the wrong candidate",
+        "He bit children during a Halloween party",
+        "He fell off the stage while speaking",
+        "He wore an inappropriate costume to an event"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "What does Jean-Pierre suggest about the atmosphere in the White House?",
+      "choices": [
+        "It is peaceful and calm",
+        "It is tense and unique",
+        "It is celebratory due to Halloween",
+        "It is chaotic due to political debates"
+      ],
+      "correctChoice": 0
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Украшенный рекламой Трампа белоснежный мусоровоз едет на митинг в поддержку республиканского кандидата. В кабине – сам Дональд Трамп. Он не стал упускать промаха, допущенного демократами, и начал сразу раскручивать историю с тем, как Байден назвал избирателей-республиканцев 'мусором'. Такого американцы не прощают, особенно всего за несколько дней до выборов.",
+      "translation": "A snow-white garbage truck decorated with Trump ads is heading to a rally in support of the Republican candidate. In the cabin is Donald Trump himself. He did not let the Democrats slip by and immediately began to spin the story of how Biden called Republican voters 'garbage'. Americans do not forgive such things, especially just a few days before the election."
+    },
+    {
+      "transcript": "На Трампе – оранжево-желтый светоотражающий жилет поверх белой рубашки. Он высовывается к журналистам из окна и говорит.",
+      "translation": "Trump is wearing an orange and yellow reflective vest over a white shirt. He leans out of the window to reporters and says."
+    },
+    {
+      "transcript": "ТРАМП: Как вам мой мусоровоз? Это – в честь Камалы и Джо Байдена.",
+      "translation": "TRUMP: How do you like my garbage truck? It's in honor of Kamala and Joe Biden."
+    },
+    {
+      "transcript": "Он говорит о миллионах избирателей, которые хотят сделать Америку вновь великой, и том, какой это позор – слышать такое от Байдена. Его соратники не отстают. Вивек Рамасвами. Он не только посидел в кабине мусоровоза, но и лично грузил мусор, таская и переворачивал баки. Сказал, что машина толковая и ему очень понравилось.",
+      "translation": "He talks about the millions of voters who want to make America great again, and what a shame it is to hear this from Biden. His allies are not far behind. Vivek Ramaswamy. He not only sat in the cabin of the garbage truck, but also personally loaded the garbage, hauling and turning over the bins. He said that the machine is smart and he really liked it."
+    },
+    {
+      "transcript": "Но флешмоб не ограничился только одними развлечениями и катанием на машинах. Полицейские-республиканцы начали массово записывать видео о том, что они – служители закона, которые десятки лет отдают своей стране, а не мусор. Так что всё происходящее для Камалы Харрис и ее штаба не выглядит шуткой и простым зубоскальством республиканцев. Подобные обзывательства уже подкосили карьеру Хиллари Клинтон, которая допустила некорректные слова в адрес избирателей, сказав о нечистоплотности республиканцев, и в итоге проиграла выборы. Байден, как опытнейший политик, играющий в эти игры уже много десятилетий, не мог не знать об этом. Так что все происходящее выглядит, скорее, как его месть своему протеже, ведь именно он привёл Камалу Харрис в Белый дом на должность своего вице-президента. И в итоге именно она, фактически, подсидела его, в последний момент запрыгнув в гонку, тогда как самого Байдена интригами вынудили отойти в сторону. За Камалу не голосовали выборщики, ее кандидатура не стала результатом демократического выбора – только интриги и грязная игра привели ее в эту точку. И Байден мог не простить это предательство, нанеся свой удар, высказавшись подобным образом. Внешне не специально, ведь он – человек пожилой. Мог и оговориться или не подумать.",
+      "translation": "But the flash mob was not limited to entertainment and car rides. Republican police officers began recording videos en masse about how they are servants of the law who have been giving decades to their country, and not trash. So everything that is happening does not look like a joke or simple Republican banter for Kamala Harris and her staff. Such insults have already undermined the career of Hillary Clinton, who made incorrect remarks about voters, talking about the Republicans' dishonesty, and ultimately lost the election. Biden, as an experienced politician who has been playing these games for many decades, could not help but know about this. So everything that is happening looks more like his revenge on his protégé, because it was he who brought Kamala Harris to the White House as his vice president. And in the end, it was she who actually undermined him, jumping into the race at the last moment, while Biden himself was forced to step aside by intrigues. Kamala was not voted for by the electors, her candidacy was not the result of a democratic choice - only intrigue and dirty play brought her to this point. And Biden could not forgive this betrayal, having struck his blow, speaking out in such a way. Outwardly not on purpose, because he is an elderly man. He could have misspoke or not thought."
+    },
+    {
+      "transcript": "Впрочем, чудить после этого он не перестал. Сеть облетела новость о том, что Байден укусил трех детей во время вечеринки в Белом доме на Хэллоуин: «Президент США укусил за ногу ребенка в костюме индейки, пожевал за нос ребенка в костюме мороженого и погрыз третьего ребенка в синем платье. На мероприятие Байден пришел с женой Джилл, которая надела по случаю костюм большой панды». На кадрах видно, как к президенту подносят маленького ребенка и тот умиляется костюму индейки, видимо, говорит о том, какой аппетитный малыш, и шуточно кусает за ножку. На самом деле, выглядит не так ужасно, как звучит в новости, но абсурдности президентской гонке все равно добавляет.",
+      "translation": "However, he did not stop acting up after that. The network was abuzz with the news that Biden bit three children during a White House Halloween party: 'The US President bit the leg of a child in a turkey costume, chewed the nose of a child in an ice cream costume and nibbled a third child in a blue dress. Biden came to the event with his wife Jill, who wore a giant panda costume for the occasion.' The footage shows how a small child is brought to the president and he is touched by the turkey costume, apparently talking about how delicious the baby is, and jokingly biting the leg. In fact, it doesn't look as bad as it sounds in the news, but it still adds absurdity to the presidential race."
+    },
+    {
+      "transcript": "Тем более, что в самом Белом доме кого-то постоянно кусают – пес Байдена Командор отличается скверным нравом и нелюбовью к персоналу. Уже доходило до того, что объяснять это приходилось на брифинге официальному представителю администрации Карин Жан-Пьер.",
+      "translation": "Especially since someone is constantly being bitten in the White House itself - Biden's dog Commander has a nasty temperament and dislikes the staff. It has already gotten to the point that it was necessary to explain this at a briefing to the official representative of the administration, Karin Jean-Pierre."
+    },
+    {
+      "transcript": "ЖАН-ПЬЕР: Как вы все знаете, в Белом доме все очень уникально и очень напряженно. Я уверена, что вы все это понимаете. И как я уже сказала, в доме сейчас напряженно для всех нас. Вы можете себе представить, каково это для семейного питомца?",
+      "translation": "JEAN-PIERRE: As you all know, everything is very unique and very tense in the White House. I am sure that you all understand this. And as I said, the house is tense for all of us right now. Can you imagine what this is like for a family pet?"
+    },
+    {
+      "transcript": "В интернете, разумеется, уже злобно шутят, что вслед за псом не выдержал и сам Байден, уже стал гавкать и кусаться. Называют не иначе как Полиграфом Полиграфовичем – в честь героя «Собачьего сердца».",
+      "translation": "Of course, the Internet is already making malicious jokes that Biden himself could not stand it after the dog, and has already started barking and biting. They call him nothing less than Polygraph Polygraphovich - in honor of the hero of 'Heart of a Dog'."
+    }
+  ]
+}

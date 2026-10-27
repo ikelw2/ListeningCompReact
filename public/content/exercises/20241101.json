@@ -1,0 +1,51 @@
+{
+  "id": "20241101",
+  "mediaUrl": "audio/20241101.mp3",
+  "sources": [
+    "https://smotrim.ru/audio/2805025"
+  ],
+  "questions": [
+    {
+      "prompt": "What was the main issue faced by the 28-year-old woman who purchased an apartment in St. Petersburg?",
+      "choices": [
+        "She received an apartment but it was damaged",
+        "She was never able to receive the apartment she paid for",
+        "The apartment was much smaller than expected",
+        "She was charged extra fees by the developer"
+      ],
+      "correctChoice": 1
+    },
+    {
+      "prompt": "What compensation did the court eventually award the woman for her years of waiting?",
+      "choices": [
+        "4.5 million rubles",
+        "11 million rubles",
+        "2 million rubles",
+        "1 million rubles"
+      ],
+      "correctChoice": 1
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Когда 28-летняя жительница Петербурга приобрела квартиру по системе долевого строительства, она наверняка не предполагала, что жилье так и не получит, а судебные разбирательства затянутся на долгие 15 лет. Получив деньги с дольщиков, компания – застройщик постоянно откладывала сдачу объекта. Через 10 лет ожидания женщина, так и не справив новоселье в новой квартире, подала иск в суд, а еще через 4 года наконец получила вложенные деньги – 4,5 млн рублей. Естественно, по прошествии такого времени за эти средства жилплощадь, на которую изначально рассчитывала петербурженка, купить было невозможно. В результате суд назначил еще и сумму компенсации – 11 млн рублей, что, по мнению адвоката Сергея Кузнецова, вполне логично.",
+      "translation": "When a 28-year-old resident of St. Petersburg purchased an apartment under the shared construction system, she probably did not expect that she would never receive housing, and that the legal proceedings would drag on for 15 long years. Having received money from the shareholders, the developer company constantly postponed the delivery of the property. After 10 years of waiting, the woman, without having celebrated the housewarming in her new apartment, filed a lawsuit, and after another 4 years, she finally received the money she had invested - 4.5 million rubles. Naturally, after such a long time, it was impossible to buy the living space that the St. Petersburg resident had originally counted on for these funds. As a result, the court also assigned a compensation amount of 11 million rubles, which, according to lawyer Sergei Kuznetsov, is quite logical."
+    },
+    {
+      "transcript": "КУЗНЕЦОВ: Возможно, здесь повлияло то, что она в каких-то условиях жила… Не могла себе позволить комфортное жилье, и ей пришлось жить в коммуналке или в комнате, ожидая, когда ей квартира достанется.",
+      "translation": "KUZNETSOV: Perhaps, the fact that she lived in certain conditions had an impact here... She could not afford comfortable housing, and she had to live in a communal apartment or in a room, waiting for the apartment to come to her."
+    },
+    {
+      "transcript": "В итоге женщина совокупно смогла получить по миллиону рублей за каждый год ожидания жилья. Правда, для этого потребовалась помощь судебных приставов. По словам пресс-секретаря регионального управления ведомства Елены Ленчицкой, 11 млн компания-застройщик заплатила не сразу.",
+      "translation": "As a result, the woman was able to receive a total of one million rubles for each year of waiting for housing. However, this required the help of bailiffs. According to the press secretary of the regional department of the department Elena Lenchitskaya, the developer did not pay 11 million immediately."
+    },
+    {
+      "transcript": "ЛЕНЧИЦКАЯ: В эту сумму вошла компенсация морального вреда и проценты за пользование чужими денежными средствами. Судебный пристав уведомил организацию-должника о последствиях неисполнения решения суда, и застройщик в кратчайшие сроки задолженность перевел. Права дольщицы были восстановлены.",
+      "translation": "LENCHITSKAYA: This amount included compensation for moral damages and interest for the use of other people's money. The bailiff notified the debtor organization of the consequences of failure to comply with the court decision, and the developer transferred the debt in the shortest possible time. The rights of the equity holder were restored."
+    },
+    {
+      "transcript": "В последние годы суды все чаще встают на сторону дольщиков, так и не получивших свои квартиры или въехавших в них спустя годы ожидания. Подобный резонансный случай произошел 3 года назад с жительницей Сургута, которая ждала постройки своей квартиры в Петербурге 9 лет. В итоге по решению суда дольщица получила компенсацию морального вреда в размере почти 2 млн рублей. Поскольку ответчик так же не спешил платить, судебные приставы взыскали средства в пользу потерпевшей со счетов строительной компании.",
+      "translation": "In recent years, the courts have increasingly sided with equity holders who never received their apartments or moved into them after years of waiting. A similar high-profile case occurred 3 years ago with a resident of Surgut, who waited 9 years for her apartment to be built in St. Petersburg. As a result, by the court's decision, the equity holder received compensation for moral damages in the amount of almost 2 million rubles. Since the defendant was also in no hurry to pay, the bailiffs collected funds in favor of the victim from the accounts of the construction company."
+    }
+  ]
+}

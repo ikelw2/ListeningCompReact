@@ -1,0 +1,43 @@
+{
+  "id": "20230116",
+  "mediaUrl": "audio/20230116.mp3",
+  "sources": [
+    "https://www.1tv.ru/news/2019-05-20/365383-sbornaya_rossii_po_hokkeyu_na_chm_oderzhala_shestuyu_pobedu_podryad"
+  ],
+  "questions": [
+    {
+      "prompt": "What was the decisive factor in recognizing the most valuable player?",
+      "choices": [
+        "Controlling the puck",
+        "Passing the puck",
+        "Shooting the puck",
+        "Blocking the puck"
+      ],
+      "correctChoice": 3
+    },
+    {
+      "prompt": "Where will the next match be held?",
+      "choices": [
+        "Switzerland",
+        "Moscow",
+        "Bratislava",
+        "Sweden"
+      ],
+      "correctChoice": 2
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "На этой время нашей хоккеистов на чемпионате мира в братиславе держала шестюу победу подряд.",
+      "translation": "At this time, our hockey players at the world championship in Bratislava held the sixth victory in a row."
+    },
+    {
+      "transcript": "Накануне Красная машина обыграла команду Швейцарии со счетом 3:0. Шайбы забросили Артем Анисимов и Никита Кучеров, оформивший дубль. Сейчас он, к слову, номер один в списке бомбардиров турнира. Ворота защищал Александр Георгиев, отразивший 31 бросок, признанный лучшим игроком встречи в составе нашей сборной. Россияне продолжают лидировать в группе. Остался заключительный матч предварительной стадии со шведами действующими чемпионами мира. От исхода будет зависеть, с кем мы играем в четвертьфинале.",
+      "translation": "The day before, the Red Machine beat the Swiss team with a score of 3: 0. The pucks were thrown by Artem Anisimov and Nikita Kucherov, who scored a double. Now, by the way, he is number one in the list of scorers of the tournament. The goal was defended by Alexander Georgiev, who repelled 31 shots, recognized as the best player of the meeting in our national team. The Russians continue to lead the group. The final match of the preliminary stage with the Swedes is the reigning world champions. The outcome will depend on who we play in the quarterfinals."
+    },
+    {
+      "transcript": "Итак, игру покажет Первый канал. Прямую трансляцию из Словакии смотрите во вторник, 21 мая в 21.15 по московскому времени.",
+      "translation": "So, the game will be shown by Channel One. Live broadcast from Slovakia, watch on Tuesday, May 21 at 21.15 Moscow time."
+    }
+  ]
+}

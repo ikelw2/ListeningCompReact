@@ -1,0 +1,43 @@
+{
+  "id": "20241031",
+  "mediaUrl": "audio/20241031.mp3",
+  "sources": [
+    "https://smotrim.ru/audio/2805025"
+  ],
+  "questions": [
+    {
+      "prompt": "What event prompted Mark Longo to keep the squirrel named Oreshek?",
+      "choices": [
+        "Oreshek could not adapt to the wild",
+        "Oreshek had been hit by a car",
+        "Oreshek was found in a park",
+        "Oreshek was a gift from a friend"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "Why did the authorities open an investigation?",
+      "choices": [
+        "Complaints about Oreshek’s internet fame",
+        "Reports of potential rabies from wild animals",
+        "Lack of food and care for the animals",
+        "Concerns about animal training methods"
+      ],
+      "correctChoice": 1
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Житель Нью-Йорка Марк Лонго подобрал белку 7 лет назад после того, как машина сбила мать зверька. Ему дали имя Орешек. Лонго принес малыша домой и 8 месяцев выхаживал. Потом выпустил его на волю, но Орешек вернулся к крыльцу дома через полтора дня без половины хвоста и с торчащей костью. Мужчина решил, что бельчонок не приспособлен к жизни в дикой природе и оставил его у себя. Интернет-слава пришла к Орешку, когда хозяин опубликовал видео, как тот играет с котом. Позже на страничке в соцсетях появились кадры, где животное запрыгивает на плечо, надевает миниатюрную ковбойскую шляпу и ест вафлю. На протяжении многих лет история Орешка освещалась на телевидении и в газетах.",
+      "translation": "New York resident Mark Longo picked up the squirrel seven years ago after a car hit the animal's mother. He was named Peanut. Longo brought the baby home and nursed it back to health for eight months. He then released it into the wild, but Peanut returned to the porch a day and a half later, missing half its tail and with a bone sticking out. The man decided that the squirrel was not adapted to life in the wild and kept it. Internet fame came to Peanut when the owner posted a video of it playing with a cat. Later, footage appeared on a social media page of the animal jumping on a shoulder, putting on a miniature cowboy hat, and eating a waffle. Over the years, Peanut's story has been covered on television and in newspapers."
+    },
+    {
+      "transcript": "Мужчина работает инженером-механиком, жил в Норуолке, штат Коннектикут, в прошлом году решил переехать в северную часть штата Нью-Йорк, чтобы основать приют для животных. Он открылся в апреле 2023 года, и сейчас в нём содержится около трехсот животных, включая лошадей, коз и альпак. Лонго знает, что владение диким животным без лицензии противоречит законодательству штата. Он находится в процессе подачи документов для Орешка.",
+      "translation": "The man works as a mechanical engineer, lived in Norwalk, Connecticut, and decided to move to upstate New York last year to start an animal shelter. It opened in April 2023 and currently houses about 300 animals, including horses, goats, and alpacas. Longo knows that owning a wild animal without a license is against state law. He is in the process of filing paperwork for Peanut."
+    },
+    {
+      "transcript": "Как у любой популярной интернет-звезды, у бельчонка были и хейтеры, которые писали анонимные жалобы на его хозяина. В итоге в дом пришли шесть сотрудников департамента охраны окружающей среды. 'Со мной обращались так, будто я наркоторговец, и они искали наркотики и оружие' – рассказывает Лонго. Орешка забрали, а вместе с ним и енота Фреда – еще одного любимца. Енот жил в доме всего несколько месяцев, и хозяин надеялся вылечить раненое животное и выпустить его обратно в лес. За сутки мужчина собрал почти 20 000 подписей под петицией с требованием вернуть Орешка домой. А вот власти заявили, что начали расследование после получения множества сообщений от общественности о потенциально небезопасном содержании диких животных, которые могут быть переносчиками бешенства. Хозяин, как и сотни тысяч подписчиков, оплакивает Орешка и надеется, что бельчонка не усыпили.",
+      "translation": "Like any popular internet star, the squirrel had his haters, who wrote anonymous complaints about his owner. Eventually, six Department of Environmental Protection officers came to the house. 'They treated me like I was a drug dealer and they were looking for drugs and weapons,' Longo says. Peanut was taken away, along with Fred the raccoon, another pet. The raccoon had only lived in the house for a few months, and the owner hoped to nurse the injured animal back to health and release him back into the woods. Within 24 hours, the man had collected almost 20,000 signatures on a petition demanding that Peanut be returned home. But authorities said they had launched an investigation after receiving numerous reports from the public about the potentially unsafe keeping of wild animals that could carry rabies. The owner, like hundreds of thousands of followers, is mourning Oreshko and hopes the squirrel was not euthanized."
+    }
+  ]
+}

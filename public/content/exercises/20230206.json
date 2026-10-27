@@ -1,0 +1,55 @@
+{
+  "id": "20230206",
+  "mediaUrl": "audio/20230206.mp3",
+  "sources": [
+    "https://www.youtube.com/watch?v=731LOLdrqyE"
+  ],
+  "questions": [
+    {
+      "prompt": "Select the most accurate statement:",
+      "choices": [
+        "Ukrainians must take standardized tests to progress to the next grade",
+        "Ukrainians must pass standardized tests to progress to the next grade",
+        "Ukrainians are offered alternative means to certify their learning",
+        "Ukrainians are only authorized to take online standardized tests"
+      ],
+      "correctChoice": 2
+    },
+    {
+      "prompt": "How will school administrators benefit from testing all ninth graders on their Latvian language knowledge?",
+      "choices": [
+        "Decrease time required to grade tests",
+        "Increase threshold for passing an exam",
+        "Decrease sharing of test information",
+        "Decrease reliance upon standardized testing"
+      ],
+      "correctChoice": 3
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "У девятом классе государственные проверки по математике латышскому и иностранному языку будут проводиться централизованно. Мы надеемся что это поможет получить нам данные об успехах девятиклассников. Это могло бы уменьшить нужду в организации вступительных экзаменов в школах.",
+      "translation": "In the ninth grade, state examinations in Latvian and foreign language mathematics will be carried out centrally. We hope that this will help us get data on the progress of ninth graders. This could reduce the need to organize entrance examinations in schools."
+    },
+    {
+      "transcript": "У 12-классников большой выбор экзаменов и сделать его нужно в ближайшее время.",
+      "translation": "12-graders have a large selection of exams and need to do it in the near future."
+    },
+    {
+      "transcript": "В 12 классе в этом году предлагается 14 углубленных экзаменов. Это Экзамены по выбору. Дети из Украины тоже могут сдавать экзамены но могут и отказаться от них, и в девятом и в двенадцатом классе. В таком случае будет возможность остаться в том же классе, или если ученик вернется в образовательную систему в Украине будет выдан документ как подтверждение об обучении.",
+      "translation": "There are 14 advanced exams offered in year 12 this year. These are elective exams. Children from Ukraine can also take exams, but they can also refuse them, both in the ninth and twelfth grade. In this case, it will be possible to stay in the same class, or if the student returns to the educational system in Ukraine, a document will be issued as confirmation of training."
+    },
+    {
+      "transcript": "Некоторые экзамены будут электронными, правда пока только в тестовом режиме.",
+      "translation": "Some exams will be electronic however, so far only in test mode."
+    },
+    {
+      "transcript": "Это связано с неразглашением информации перед экзаменом, также это сделает процесс быстрее, мы сможем быстрее получить ответы и быстрее их проверить. Сейчас онлайн будет три экзамена программирование, культура и искусства, И география. На следующей неделе мы попробуем сдать эти экзамены онлайн, после мы сделаем выводы.",
+      "translation": "This is due to the non-disclosure of information before the exam, it will also make the process faster, we can get answers faster and check them faster. Now there will be three exams online - programming, culture and arts, and geography. Next week we will try to pass these exams online, after we will draw conclusions."
+    },
+    {
+      "transcript": "Минимальный порог для получения сертификата сдачи экзамена 10 процентов. У девятых классов такой порядок впервые.",
+      "translation": "The minimum threshold for obtaining a certificate of passing the exam is 10 percent. For the ninth grade, this arrangement is for the first time."
+    }
+  ]
+}

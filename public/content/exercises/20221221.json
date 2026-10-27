@@ -1,0 +1,47 @@
+{
+  "id": "20221221",
+  "mediaUrl": "audio/20221221.mp3",
+  "sources": [
+    "https://www.youtube.com/watch?v=63gk9ch5Cos"
+  ],
+  "questions": [
+    {
+      "prompt": "Select the most accurate statement.",
+      "choices": [
+        "Someone felled a tree to sell wood",
+        "Wind blew over a tree",
+        "A train knocked over a tree",
+        "The tree had enemies"
+      ],
+      "correctChoice": 3
+    },
+    {
+      "prompt": "What is most likely to happen in the future?",
+      "choices": [
+        "Interview of professional lumber workers",
+        "Investigate rules for cutting down trees",
+        "Criminal referral of parking lot administrator Lantrax",
+        "Riga Department of Public Works removes the tree"
+      ],
+      "correctChoice": 1
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "В Рижском районе Кенгарагс на улице Локомотивес неизвестные срубили большую голубую ель. Это произошло минувшей ночью. Тревогу подняли местные жители. Поиском злоумышленников будет заниматься полиция.",
+      "translation": "In the Riga district of Kengarags on Lokomotives Street, unknown people cut down a large blue spruce. This happened last night. The alarm was raised by local residents. The police will be looking for the perpetrators."
+    },
+    {
+      "transcript": "Так выглядит ёлка. К сожалению, не праздничная, а которая росла тут в Кенгарагсе, на Локомотивес, 56. Прошлой ночью эту ёлку кто-то спилил. Видите, пилили профессионально, но не увезли, что заставляет думать, что кому-то выгодно, и не на продажу. Тут напротив как раз есть стоянка. И мои субъективные подозрения, что дерево, возможно, мешало стоянке. При ветре или плохой погоде оно могло упасть и повредить забор или машины.",
+      "translation": "This is what the tree looks like. Unfortunately, not a festive one, but one that grew here in Kengarags, on Lokomotives, 56. Last night someone cut down this Christmas tree. You see, they sawed professionally, but they didn’t take it away, which makes you think that it’s beneficial for someone, and not for sale. There is a parking lot just opposite. And my subjective suspicions that the tree may have interfered with the parking lot. In wind or bad weather, it could fall and damage the fence or cars."
+    },
+    {
+      "transcript": "Представитель фирмы Lantreks, которая отвечает за эту стоянку в телефоне разговоре с Rus.LSM.lv рассказал, что дерево им не мешало, а, наоборот, радовало. В Госполиции полиции пока комментариев не дают. Отмечают лишь, что начали проверку. Займётся ёлкой и Департамент развития Рижской думы.",
+      "translation": "A representative of the company Lantreks, which is responsible for this parking lot, in a telephone conversation with Rus.LSM.lv said that the tree did not interfere with them, but, on the contrary, pleased them. The Police Department has yet to comment. They only note that they have started checking. Will be engaged in a fur-tree and the Department of development of the Riga thought."
+    },
+    {
+      "transcript": "Скорее всего, дерево было срублено незаконно. За незаконную вырубку деревьев предусмотрен и штраф, и компенсация ущерба. Решение о размере штрафа принимает Административная инспекция. В свою очередь, компенсация зависит от диаметра, породы и местоположения дерева. Завтра будет проведен осмотр места происшествия, чтобы убедиться, что для вырубки этого дерева необходимо разрешение самоуправления. После этого мы проинформируем полицию о нарушении Лесного законодательства.",
+      "translation": "Most likely, the tree was cut down illegally. Illegal felling of trees provides both a fine and compensation for damage. The decision on the amount of the fine is made by the Administrative Inspectorate. In turn, compensation depends on the diameter, species and location of the tree. Tomorrow, an inspection of the scene will be carried out to make sure that the permission of the municipality is necessary to cut down this tree. After that, we will inform the police about the violation of the Forest Legislation."
+    }
+  ]
+}

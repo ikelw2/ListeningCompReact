@@ -1,0 +1,221 @@
+:root {
+  font-family: "Times New Roman", Times, serif;
+  color-scheme: light;
+  --color-primary: #fafafa;
+  --color-secondary: #121212;
+  --color-tertiary: #bdbdbd;
+  --color-questionbutton-blue: #3abff8;
+  --color-mediabutton-green: #36d399;
+  --color-checkbutton-darkblue: #3464b2;
+  --color-transcriptbutton-purple: #f000b8;
+  --color-adminbutton-darkgray: #c0c0c0;
+  --form-control-color: #3464b2;
+  accent-color: var(--form-control-color);
+}
+
+body {
+  margin: 0 8px 8px;
+  overscroll-behavior-y: contain;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+  --color-primary: #121212;
+  --color-secondary: #bdbdbd;
+  --color-tertiary: #424242;
+  --color-questionbutton-blue: #237395;
+  --color-mediabutton-green: #207f5c;
+  --color-checkbutton-darkblue: #24467d;
+  --color-transcriptbutton-purple: #90006e;
+  --color-adminbutton-darkgray: #737373;
+  --form-control-color: #24467d;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.top-line,
+.display-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.top-line {
+  padding-top: 2px;
+}
+
+.display-controls input {
+  max-width: 35vw;
+}
+
+button {
+  min-height: 24px;
+  cursor: pointer;
+  background: var(--color-adminbutton-darkgray);
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+select {
+  max-width: 100%;
+}
+
+.load-success {
+  border: 3px solid green;
+}
+
+.load-failure {
+  border: 3px solid red;
+}
+
+.tags,
+.hint {
+  overflow-wrap: anywhere;
+}
+
+.section {
+  border-left: 8px solid var(--color-adminbutton-darkgray);
+  margin: 1em 0 1em -8px;
+  padding: 0 0 0 5px;
+}
+
+.media-section { border-color: var(--color-mediabutton-green); }
+.questions-section { border-color: var(--color-questionbutton-blue); }
+.transcript-section { border-color: var(--color-transcriptbutton-purple); }
+.media-button { background: var(--color-mediabutton-green); }
+.questions-button { background: var(--color-questionbutton-blue); }
+.answers-button { background: var(--color-checkbutton-darkblue); }
+.transcript-button { background: var(--color-transcriptbutton-purple); }
+
+.copy-button {
+  background: transparent;
+  border: none;
+}
+
+audio {
+  width: 300px;
+  max-width: 100%;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 1em 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0 0 0.5em;
+}
+
+.form-control {
+  line-height: 1.1;
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr);
+  gap: 0.4em;
+}
+
+.form-control label {
+  margin-bottom: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+input[type="radio"] {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  width: 1.15em;
+  height: 1.15em;
+  border: 0.15em solid var(--form-control-color);
+  border-radius: 50%;
+  transform: translateY(-0.075em);
+  display: grid;
+  place-content: center;
+}
+
+input[type="radio"]::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--form-control-color);
+  background: CanvasText;
+}
+
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+.correct-answer {
+  text-decoration: underline;
+}
+
+.question-actions {
+  margin-top: 1em;
+}
+
+.transcript-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-top: 5px;
+}
+
+.transcript-column,
+.translation-column {
+  padding: 5px;
+  overflow-wrap: anywhere;
+}
+
+.translation-column {
+  color: var(--color-tertiary);
+}
+
+.source-section {
+  overflow-wrap: anywhere;
+}
+
+.source-section a {
+  color: inherit;
+}
+
+.error {
+  border-left: 3px solid #d33;
+  padding-left: 8px;
+  overflow-wrap: anywhere;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="radio"]::before {
+    transition: none;
+  }
+}

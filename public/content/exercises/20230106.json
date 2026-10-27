@@ -1,0 +1,47 @@
+{
+  "id": "20230106",
+  "mediaUrl": "audio/20230106.mp3",
+  "sources": [
+    "https://replay.lsm.lv/ru/statja/ltv/278599/gatis-truksnis-lisilsia-posta-mera-iurmaly"
+  ],
+  "questions": [
+    {
+      "prompt": "What does the report imply about Gatis Truksnis?",
+      "choices": [
+        "He will not resign",
+        "He lied to his employer",
+        "He was paid for someone else's trip",
+        "He went on an unauthorized business trip"
+      ],
+      "correctChoice": 1
+    },
+    {
+      "prompt": "Select the most accurate statement.",
+      "choices": [
+        "He pleaded guilty",
+        "He appealed the case",
+        "He will lose his position in parliament",
+        "His co-conspirator testified against him"
+      ],
+      "correctChoice": 1
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Юрмала осталась без мэра. Сегодня вступил в силу обвинительный приговор Гатису Трукснису согласно которому мэр курортного города признаётся виновным фальсификации документов связанных с командировкой. Трукснис уже сложил депутатский мандат.",
+      "translation": "Jurmala was left without a mayor. Today the conviction of Gatis Truksnis entered into force, according to which the mayor of the resort town is found guilty of falsifying documents related to a business trip. Truksnis has already resigned his parliamentary mandate."
+    },
+    {
+      "transcript": "Департамент по уголовным делам Верховного суда сегодня оставил без изменений приговора Рижского окружного Суда от 29 ноября прошлого года, которым мэр курортного города признан виновным фальсификации документов. Как следует из обвинения Трукснис чтобы скрыть свою неоправданное отсутствие на рабочем месте договорился с другим лицом об оформлении распоряжении о командировке. Факт вступления в силу приговора суда означает что Трукснис автоматически теряет мандат депутата Юрмальской Думы и пост мэра. Трукснису также придётся заплатить государству штраф в размере 5000 евро.",
+      "translation": "The Department of Criminal Cases of the Supreme Court today left unchanged the verdict of the Riga District Court dated November 29 last year, by which the mayor of the resort town was found guilty of falsifying documents. As follows from the accusation, in order to hide his unjustified absence from the workplace, Truksnis agreed with another person to draw up a business trip order. The fact that the court verdict comes into force means that Truksnis automatically loses the mandate of the deputy of the Jurmala Duma and the post of mayor. Truksnis will also have to pay a €5,000 fine to the state."
+    },
+    {
+      "transcript": "Я никогда ничего не подделал, никому не причинил никаких потери, не сделал никому зла, но к сожалению решение суда нельзя оспорить. Решение вступило в силу. Сегодня я уже оплатил штраф, и должность депутата я потерял как это подразумевает закон. Но конечно я с этим решением категорически не согласен.",
+      "translation": "I have never faked anything, I have not caused any loss to anyone, I have not harmed anyone, but unfortunately the court's decision cannot be challenged. The decision has entered into force. Today I have already paid the fine, and I lost my position as a deputy, as the law implies. But of course I strongly disagree with this decision."
+    },
+    {
+      "transcript": "Напомним с несколькими перерывами Трукснис занимал пост мэра Юрмала с 2010 года.",
+      "translation": "Recall, with several interruptions, Truksnis has served as mayor of Jurmala since 2010."
+    }
+  ]
+}

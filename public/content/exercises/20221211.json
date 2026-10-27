@@ -1,0 +1,43 @@
+{
+  "id": "20221211",
+  "mediaUrl": "audio/20221211.mp3",
+  "sources": [
+    "https://www.1tv.ru/news/2022-12-10/443201-k_zhitelyam_poselka_bichevaya_habarovskogo_kraya_zashel_v_gosti_tigr"
+  ],
+  "questions": [
+    {
+      "prompt": "Select the most accurate statement.",
+      "choices": [
+        "It entered a home",
+        "People ran away",
+        "Shots were fired",
+        "Property was damaged"
+      ],
+      "correctChoice": 3
+    },
+    {
+      "prompt": "Select the most accurate statement.",
+      "choices": [
+        "Residents took the initiative",
+        "Specialists trapped a predator",
+        "The visitor is unlikely to return",
+        "Similar incidents are expected more frequently"
+      ],
+      "correctChoice": 0
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "За последние несколько часов <u>в страхе</u> провели жители села Бичевая, это в Хабаровском крае, из-за <u>неожиданного</u> гостя. <u>Прямо к домам</u> из тайги вышла амурская тигрица.",
+      "translation": "Residents of the village of Bichevaya, in the Khabarovsk Territory, spent the last several hours <u>in fear</u> because of an <u>unexpected</u> guest. The Amur tigress came out of the taiga <u>straight to the houses</u>."
+    },
+    {
+      "transcript": "<u>Бродила вдоль участков</u>, а в какой-то момент <u>устроила забег</u> и даже <b>вломилась к кому-то во двор</b>, <u>повалив изгородь</u>.",
+      "translation": "She <u>wandered along the plots</u>, and at some point <u>arranged a race</u> and even <b>broke into someone's yard</b>, <u>knocking down a fence</u>."
+    },
+    {
+      "transcript": "Жители <b>вызвали подмогу</b>. А <u>пока</u> специалисты были в пути, организовали для <u>хищницы</u> своеобразную <u>ловушку</u>, <b>выстроили машины по периметру</b> места, где заметили животное. Гостью в итоге <u>выпроводили</u> обратно в лес.",
+      "translation": "The residents <b>called for help</b>. And <u>while</u> the experts were on the way, they organized a kind of <u>trap</u> for the <u>predator</u>, they <b>lined up cars around the perimeter</b> of the place where they noticed the animal. The guest was eventually <u>escorted</u> back to the forest."
+    }
+  ]
+}

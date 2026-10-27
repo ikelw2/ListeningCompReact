@@ -1,0 +1,330 @@
+{
+  "exercises": [
+    {
+      "id": "20241103",
+      "date": "2024-11-03",
+      "tags": [
+        "vesti",
+        "security",
+        "schools"
+      ],
+      "exerciseUrl": "exercises/20241103.json"
+    },
+    {
+      "id": "20241102",
+      "date": "2024-11-02",
+      "tags": [
+        "vesti",
+        "roskomnadzor",
+        "social media",
+        "register",
+        "entepreneur",
+        "application",
+        "advertisements",
+        "donations",
+        "channel",
+        "owner",
+        "subscriber",
+        "account",
+        "blogger",
+        "blog",
+        "block",
+        "internet"
+      ],
+      "exerciseUrl": "exercises/20241102.json"
+    },
+    {
+      "id": "20241101",
+      "date": "2024-11-01",
+      "tags": [
+        "vesti",
+        "housing",
+        "investment",
+        "apartment",
+        "construction",
+        "legal",
+        "lawsuit",
+        "court",
+        "lawyer",
+        "housewarming",
+        "compensation",
+        "bailiff",
+        "developer",
+        "debt",
+        "equity holder",
+        "moral damages",
+        "Petersburg"
+      ],
+      "exerciseUrl": "exercises/20241101.json"
+    },
+    {
+      "id": "20241031",
+      "date": "2024-10-31",
+      "tags": [
+        "vesti",
+        "animals",
+        "squirrel",
+        "accident",
+        "mother",
+        "nurse",
+        "wild",
+        "tail",
+        "bone",
+        "internet",
+        "fame",
+        "social media",
+        "cowboy hat",
+        "animal shelter",
+        "petition",
+        "euthanize"
+      ],
+      "exerciseUrl": "exercises/20241031.json"
+    },
+    {
+      "id": "20241030",
+      "date": "2024-10-30",
+      "tags": [
+        "vesti",
+        "Trump",
+        "Biden",
+        "Election",
+        "politics",
+        "garbage"
+      ],
+      "exerciseUrl": "exercises/20241030.json"
+    },
+    {
+      "id": "20230319",
+      "date": "2023-03-19",
+      "tags": [
+        "lsm",
+        "beavers",
+        "city",
+        "initiative",
+        "hunters",
+        "kill",
+        "damage",
+        "bark",
+        "exist",
+        "pointless",
+        "habitat",
+        "environment",
+        "protection",
+        "difficult",
+        "reexamine",
+        "nature"
+      ],
+      "exerciseUrl": "exercises/20230319.json"
+    },
+    {
+      "id": "20230206",
+      "date": "2023-02-06",
+      "tags": [
+        "lsm",
+        "education",
+        "state",
+        "entrance",
+        "standardized",
+        "Ukrainians",
+        "Latvian",
+        "threshold",
+        "non-disclosure",
+        "online"
+      ],
+      "exerciseUrl": "exercises/20230206.json"
+    },
+    {
+      "id": "20230204",
+      "date": "2023-02-04",
+      "tags": [
+        "1tv",
+        "memorial",
+        "flowers",
+        "humiliation",
+        "indignation",
+        "worldview",
+        "plague",
+        "pain",
+        "dignity",
+        "reconnaissance",
+        "pilot",
+        "hero",
+        "liberators",
+        "Riga",
+        "consulate",
+        "blasphemy"
+      ],
+      "exerciseUrl": "exercises/20230204.json"
+    },
+    {
+      "id": "20230127",
+      "date": "2023-01-27",
+      "tags": [
+        "euronews",
+        "freedom",
+        "speech",
+        "latvia",
+        "meduza",
+        "publish",
+        "constitutional",
+        "order",
+        "security",
+        "undesirable",
+        "non-governmental",
+        "NGO",
+        "hostile",
+        "foreign",
+        "agent",
+        "amnesty"
+      ],
+      "exerciseUrl": "exercises/20230127.json"
+    },
+    {
+      "id": "20230120",
+      "date": "2023-01-20",
+      "tags": [
+        "euronews",
+        "protest",
+        "strike",
+        "government",
+        "pension",
+        "age",
+        "reform",
+        "france",
+        "trade",
+        "union",
+        "electricity",
+        "radio",
+        "public",
+        "transportation"
+      ],
+      "exerciseUrl": "exercises/20230120.json"
+    },
+    {
+      "id": "20230116",
+      "date": "2023-01-16",
+      "tags": [
+        "1tv",
+        "sport",
+        "hockey",
+        "national",
+        "team",
+        "puck",
+        "row",
+        "world",
+        "champion",
+        "reigning",
+        "quarterfinals"
+      ],
+      "exerciseUrl": "exercises/20230116.json"
+    },
+    {
+      "id": "20230113",
+      "date": "2023-01-13",
+      "tags": [
+        "euronews",
+        "law",
+        "crime",
+        "hunting",
+        "registration",
+        "app",
+        "license",
+        "legistlative",
+        "manslaughter",
+        "appeal"
+      ],
+      "exerciseUrl": "exercises/20230113.json"
+    },
+    {
+      "id": "20230106",
+      "date": "2023-01-06",
+      "tags": [
+        "lsm",
+        "politics",
+        "crime",
+        "business trip",
+        "tdy",
+        "riga",
+        "mayor",
+        "mandate",
+        "court"
+      ],
+      "exerciseUrl": "exercises/20230106.json"
+    },
+    {
+      "id": "20221228",
+      "date": "2022-12-28",
+      "tags": [
+        "1tv",
+        "politics",
+        "demonstration",
+        "sanctions",
+        "bulgaria",
+        "ukraine"
+      ],
+      "exerciseUrl": "exercises/20221228.json"
+    },
+    {
+      "id": "20221226",
+      "date": "2022-12-26",
+      "tags": [
+        "lsm",
+        "crime",
+        "driving",
+        "accident",
+        "dtp",
+        "tires"
+      ],
+      "exerciseUrl": "exercises/20221226.json"
+    },
+    {
+      "id": "20221221",
+      "date": "2022-12-21",
+      "tags": [
+        "lsm",
+        "crime",
+        "tree",
+        "christmas"
+      ],
+      "exerciseUrl": "exercises/20221221.json"
+    },
+    {
+      "id": "20221212",
+      "date": "2022-12-12",
+      "tags": [
+        "1tv",
+        "social",
+        "welder",
+        "underwater",
+        "artist"
+      ],
+      "exerciseUrl": "exercises/20221212.json"
+    },
+    {
+      "id": "20221211",
+      "date": "2022-12-11",
+      "tags": [
+        "lsm",
+        "social",
+        "tiger",
+        "trap",
+        "line up",
+        "cars",
+        "broken",
+        "fence"
+      ],
+      "exerciseUrl": "exercises/20221211.json"
+    },
+    {
+      "id": "20221210",
+      "date": "2022-12-10",
+      "tags": [
+        "1tv",
+        "social",
+        "rescue",
+        "drowning"
+      ],
+      "exerciseUrl": "exercises/20221210.json"
+    }
+  ]
+}

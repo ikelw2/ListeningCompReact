@@ -1,0 +1,83 @@
+{
+  "id": "20241103",
+  "mediaUrl": "audio/20241103.mp3",
+  "sources": [
+    "https://smotrim.ru/audio/2805500"
+  ],
+  "questions": [
+    {
+      "prompt": "What must security guards be able to do in response to threats, as stated by Mikhail Anichkin?",
+      "choices": [
+        "Detain suspects until police arrive",
+        "Use new weapons to neutralize threats",
+        "Assess the threat level and call for law enforcement assistance",
+        "Immediately evacuate all students from the building"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "What is the primary focus of the updated state standard regarding security in educational institutions?",
+      "choices": [
+        "The hiring process for teachers and staff",
+        "The management of school budgets",
+        "The enhancement of security protocols and equipment",
+        "The introduction of new educational programs"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "According to Oleg Klimochkin, what is essential for providing high-quality security services in educational settings?",
+      "choices": [
+        "Increased funding for security technology",
+        "Regular training and practice at the facilities",
+        "Collaboration with local law enforcement",
+        "The installation of advanced surveillance systems"
+      ],
+      "correctChoice": 0
+    },
+    {
+      "prompt": "What concern do school directors have regarding the implementation of the new GOST provisions?",
+      "choices": [
+        "The potential increase in security service costs due to new requirements",
+        "The effectiveness of the new training programs",
+        "The availability of security personnel in their regions",
+        "Whether students will comply with security measures"
+      ],
+      "correctChoice": 0
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Обновленный государственный стандарт касается всей системы обеспечения безопасности в профессиональных, школьных и дошкольных образовательных учреждениях. В документе описывается организация постов охраны, порядок пропуска учащихся в здание, обязанности сотрудников, к которым ГОСТ предъявляет самые строгие требования. В отличие от предыдущей редакции, отныне у охранников должны быть при себе наручники и резиновые палки. При усиленной охране сотрудники ЧОПов должны быть в бронежилетах, касках и со служебным оружием. Эта экипировка – на случай, когда в регионе вводится режим повышенной опасности либо резко меняется криминогенная обстановка. Также охранники должны проходить подготовку и тренироваться непосредственно на объектах, где будут работать. По мнению директора НИЦ «Безопасность» Олега Климочкина, регулярные тренировки – основа качественного оказания охранных услуг.",
+      "translation": "The updated state standard concerns the entire security system in professional, school and preschool educational institutions. The document describes the organization of security posts, the procedure for allowing students into the building, the duties of employees, to whom the GOST imposes the strictest requirements. Unlike the previous version, from now on, security guards must have handcuffs and rubber truncheons. During enhanced security, private security company employees must wear bulletproof vests, helmets and carry service weapons. This equipment is for when a high-risk regime is introduced in the region or the crime situation changes dramatically. Security guards must also undergo training and practice directly at the facilities where they will work. According to Oleg Klimochkin, Director of the Scientific Research Center 'Security', regular training is the basis for high-quality security services."
+    },
+    {
+      "transcript": "КЛИМОЧКИН: Требование к дополнительной подготовке, такой разовой, уже имелось в этом ГОСТе. Просто сейчас новые требования, которые мы закладываем, актуализированы в редакции ГОСТа, и они как раз касаются дополнительного процесса обучения уже в самой охранной организации, т.е. непосредственно на объекте охраны.",
+      "translation": "KLIMOCHKIN: The requirement for additional training, such one-time, was already in this GOST. It's just that now the new requirements that we are laying down have been updated in the GOST edition, and they concern the additional training process in the security organization itself, i.e. directly at the security facility."
+    },
+    {
+      "transcript": "Сотрудники, обеспечивающие безопасность, должны не реже одного раза в месяц проводить тренировки, знать все уязвимые места на объекте и периодически устраивать учения. Естественно, что охранники обязаны иметь документы, доказывающие, что они прошли дополнительную физическую подготовку, и, по словам председателя комиссии общественной палаты по безопасности Михаила Аничкина, должны четко и оперативно реагировать на различные угрозы.",
+      "translation": "Employees providing security must conduct training at least once a month, know all the vulnerable spots at the facility, and periodically conduct exercises. Naturally, security guards are required to have documents proving that they have undergone additional physical training, and, according to Mikhail Anichkin, Chairman of the Public Chamber Commission on Security, must clearly and promptly respond to various threats."
+    },
+    {
+      "transcript": "АНИЧКИН: В идеале охранник в любой школе должен вовремя нажать тревожную кнопку, чтобы вызвать Росгвардию или полицию, оценить степень угрозы и вовремя вызвать правоохранительные органы для ликвидации этой угрозы, и заблокировать все входы в учреждение.",
+      "translation": "ANICHKIN: Ideally, a security guard at any school should press the panic button in time to call the Russian National Guard or the police, assess the degree of threat and call law enforcement agencies in time to eliminate this threat, and block all entrances to the institution."
+    },
+    {
+      "transcript": "Главная цель новой редакции ГОСТа – проработка четкого стандарта, которому должны соответствовать охранники. А их услугами сейчас пользуются около 50 тыс. школ, детсадов и колледжей. По мнению вице-президента ассоциации «Школа без опасности» Сергея Силивончика, физическая охрана таких объектов – основной вид профилактики угроз.",
+      "translation": "The main goal of the new GOST edition is to develop a clear standard that security guards must meet. And their services are currently used by about 50 thousand schools, kindergartens, and colleges. According to the vice-president of the association 'School without danger' Sergey Silivonchik, physical security of such objects is the main type of threat prevention."
+    },
+    {
+      "transcript": "СИЛИВОНЧИК: Мы не говорим о том, что появится какое-то дополнительное оборудование или новые виды оружия появятся у охранников в общеобразовательных организациях, – нет! Мы говорим о том, что необходимо зафиксировать те требования, которые касаются части антитеррористической защищенности образовательных организаций.",
+      "translation": "SILIVONCHIK: We are not talking about some additional equipment or new types of weapons for security guards in general education organizations - no! We are talking about the need to establish those requirements that relate to part of the anti-terrorist security of educational organizations."
+    },
+    {
+      "transcript": "Новый ГОСТ позволит изначально отсекать участие в конкурсных процедурах на охрану школ организации, не имеющие должного уровня оснащения и профессиональной подготовки. Однако у директоров школ возникает закономерный вопрос, готовы ли регионы финансировать выполнение новых положений ГОСТа, в частности, закупать обмундирование для охранников? А если эту задачу возложить непосредственно на компании, обеспечивающие безопасность, не подорожают ли их услуги?",
+      "translation": "The new GOST will initially exclude organizations that do not have the proper level of equipment and professional training from participating in competitive procedures for the protection of schools. However, school directors have a natural question: are the regions ready to finance the implementation of the new GOST provisions, in particular, to purchase uniforms for security guards? And if this task is assigned directly to companies providing security, will their services become more expensive?"
+    },
+    {
+      "transcript": "Стандарт станет обязательным уже с 1 января следующего года для государственных организаций, которые нанимают частные охранные предприятия с помощью государственных закупок.",
+      "translation": "The standard will become mandatory as of January 1 next year for government organizations that hire private security companies through government procurement."
+    }
+  ]
+}
