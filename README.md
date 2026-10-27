@@ -25,7 +25,7 @@ npm run preview
 
 The build validates all indexed content and runs the TypeScript check before
 creating `dist`. `preview` serves that production build for local inspection.
-The two content scripts use Node's built-in TypeScript stripping; Node 22.17 may
+The content validation script uses Node's built-in TypeScript stripping; Node 22.17 may
 print an experimental-feature warning.
 
 ## Page behavior
@@ -72,19 +72,14 @@ source notes, and audio are preserved; this migration does not fact-check them.
 To add content, create the exercise JSON and matching MP3, then add its index
 entry. Run `npm run validate-content` and redeploy. Missing files, duplicate IDs,
 invalid dates, unsupported markup, and invalid answer keys fail validation.
-An empty exercise index is supported.
-
-`npm run import-legacy` regenerates the migrated content from the sibling
-`sessions` directory, leaving originals unchanged. It overwrites corresponding
-migrated files: do not run it after manually editing those exercises unless you
-intend to replace them. It does not delete extra files; validation reports
-unindexed exercise files.
+An empty exercise index is supported. Validation also reports unindexed
+exercise files.
 
 ## Static deployment / GitHub Pages
 
 Upload the **contents** of `dist` to your static host, or configure a GitHub
-Pages workflow to run `npm ci`, `npm test`, and `npm run build` in this directory
-and publish `react-app/dist` as the Pages artifact.
+Pages workflow to run `npm ci`, `npm test`, and `npm run build` at the repository
+root and publish `dist` as the Pages artifact.
 
 Vite uses `base: './'`, and content paths use that base, so the build works both
 at a domain root and below a project subdirectory. Open the deployment's root
@@ -92,8 +87,7 @@ URL with a trailing slash. There are no client-side routes or SPA rewrite rules
 to configure. Serve MP3 files normally; range-request support enables seeking.
 
 All published content and answer keys are public. Static hosting is not an
-offline feature. A GitHub Pages workflow is not included because this workspace
-is not currently a Git repository and no deployment repository was specified.
+offline feature. A GitHub Pages workflow is not included.
 
 ## Source layout
 
@@ -101,5 +95,5 @@ is not currently a Git repository and no deployment repository was specified.
 - `src/ExerciseView.tsx`: practice controls, audio, questions, formatted text.
 - `src/content.ts`: types, runtime validation, content URLs, clipboard text.
 - `src/styles.css`: original palette, section gutters, radios, responsive sizing.
-- `scripts`: reproducible legacy import and build-time content validation.
-- `src/content.test.ts`: validation, copy/formatting, URL, and migration tests.
+- `scripts/validate-content.ts`: build-time content validation.
+- `src/content.test.ts`: validation, copy/formatting, and URL tests.

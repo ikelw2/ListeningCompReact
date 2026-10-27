@@ -8,10 +8,9 @@
  *   - it.each([...]) runs the same test once for each value.
  *   - expect(value).toEqual(...) or .toThrow(...) checks the expected result.
  *
- * node:fs reads project files directly, and React's server renderer turns a
- * component into an HTML string so its output can be inspected.
+ * React's server renderer turns a component into an HTML string so its output
+ * can be inspected.
  */
-import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -157,41 +156,5 @@ describe('presentation and copy', () => {
     expect(html).toContain('text-decoration:underline')
     expect(html).toContain('&lt;img')
     expect(html).not.toContain('<img')
-  })
-})
-
-/*
- * Migration test: compare every converted exercise with the original legacy
- * files in ../../sessions.
- *
- * It verifies the expected index entries, then checks sources, questions,
- * choices, answer letters, transcripts, translations, and audio bytes. This
- * protects against accidentally losing or changing content during conversion.
- * new URL(relative, import.meta.url) resolves paths relative to this file.
- */
-describe('migration fidelity', () => {
-  it('preserves every original question, paragraph, source, and audio filename', () => {
-    const load = (relative: string) => JSON.parse(
-      readFileSync(new URL(relative, import.meta.url), 'utf8'),
-    )
-    const index = parseIndex(load('../public/content/index.json'))
-    expect(index).toHaveLength(19)
-    expect(index.some(entry => entry.id === '20221201')).toBe(false)
-    expect(index.some(entry => entry.id === '20230113')).toBe(true)
-    for (const entry of index) {
-      const legacy = load(`../../sessions/${entry.id}.json`)
-      const converted = parseExercise(load(`../public/content/${entry.exerciseUrl}`), entry.id)
-      expect(converted.sources).toEqual(
-        typeof legacy.sourcelink === 'string' ? [legacy.sourcelink] : legacy.sourcelink,
-      )
-      expect(converted.questions.map(q => [
-        q.prompt, ...q.choices, String.fromCharCode(q.correctChoice + 65),
-      ])).toEqual(legacy.questions)
-      expect(converted.paragraphs.map(p => p.transcript)).toEqual(legacy.transcript)
-      expect(converted.paragraphs.map(p => p.translation)).toEqual(legacy.translation)
-      const audio = readFileSync(new URL(`../public/content/${converted.mediaUrl}`, import.meta.url))
-      const originalAudio = readFileSync(new URL(`../../sessions/${entry.id}.mp3`, import.meta.url))
-      expect(audio.equals(originalAudio), `Audio differs for ${entry.id}`).toBe(true)
-    }
   })
 })
