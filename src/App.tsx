@@ -71,6 +71,8 @@ export default function App() {
     setSelectedKey(key)
     setExercise(null)
     setMediaSrc('')
+    setImportStatus('')
+    setImportError('')
   }
 
   async function handleImport(files: File[], kind: ImportKind) {

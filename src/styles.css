@@ -39,6 +39,12 @@ select {
   font-family: inherit;
 }
 
+button,
+select,
+option {
+  font-size: 12pt;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -180,6 +186,11 @@ label[for="playback-speed"] {
   padding: 0 0 0 5px;
 }
 
+.section-reveal {
+  display: flow-root;
+  overflow: hidden;
+}
+
 .media-section { border-color: var(--color-mediabutton-green); }
 .questions-section { border-color: var(--color-questionbutton-blue); }
 .transcript-section { border-color: var(--color-transcriptbutton-purple); }
@@ -212,6 +223,10 @@ label[for="playback-speed"] {
   min-width: 0;
 }
 
+.waveform-visual {
+  overflow: hidden;
+}
+
 .waveform-controls {
   display: flex;
   align-items: center;
@@ -221,6 +236,7 @@ label[for="playback-speed"] {
 }
 
 .waveform-controls button {
+  width: 6rem;
   background: var(--color-mediabutton-green);
 }
 
@@ -307,6 +323,10 @@ input[type="radio"]:checked::before {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 1em;
+}
+
+.question-actions button {
+  width: 9rem;
 }
 
 .transcript-row {

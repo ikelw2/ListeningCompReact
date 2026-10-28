@@ -7,6 +7,7 @@
  */
 import { useState } from 'react'
 import WavesurferPlayer from '@wavesurfer/react'
+import { motion, useReducedMotion } from 'framer-motion'
 import type WaveSurfer from 'wavesurfer.js'
 
 // Present WaveSurfer's second-based times as a stable minutes:seconds display.
@@ -28,12 +29,22 @@ export default function WaveformPlayer({ src }: { src: string }) {
   const [playbackRate, setPlaybackRate] = useState(1)
   const [showWave, setShowWave] = useState(false)
   const [error, setError] = useState('')
+  const reduceMotion = useReducedMotion()
   const playButtonLabel = isPlaying ? 'Pause' : 'Play'
 
   return (
     <div className="waveform-player">
-      {/* Hiding this container leaves WaveSurfer mounted so audio state is preserved. */}
-      <div className="waveform-visual" hidden={!showWave}>
+      {/* Collapsing this container leaves WaveSurfer mounted so audio state is preserved. */}
+      <motion.div
+        className="waveform-visual"
+        initial={false}
+        animate={showWave
+          ? { height: 'auto', opacity: 1 }
+          : { height: 0, opacity: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeInOut' }}
+        aria-hidden={!showWave}
+        inert={!showWave}
+      >
         <WavesurferPlayer
           url={src}
           height={96}
@@ -64,7 +75,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
             setIsPlaying(false)
           }}
         />
-      </div>
+      </motion.div>
       {!showWave && (
         // This native range control is an alternate view of the same WaveSurfer timeline.
         <input
