@@ -79,7 +79,7 @@ export default function App() {
     setImportError('')
     setImportStatus('')
     if (files.length !== 1) {
-      setImportError(`Choose exactly one ${kind === 'json' ? 'JSON' : 'MP3'} file.`)
+      setImportError(`Choose exactly one ${kind === 'json' ? 'JSON' : 'audio'} file.`)
       return
     }
     setImportingKind(kind)
@@ -207,13 +207,13 @@ export default function App() {
               }}
             >
               <strong>
-                {importingKind === 'audio' ? 'Loading MP3...' : 'Drop MP3 audio here'}
+                {importingKind === 'audio' ? 'Loading audio...' : 'Drop MP3 audio here'}
               </strong>
-              <span className="file-name">{selectedImport?.audio?.name ?? 'No MP3 loaded'}</span>
+              <span className="file-name">{selectedImport?.audio?.name ?? 'No audio loaded'}</span>
               <input
                 className="visually-hidden"
                 type="file"
-                accept=".mp3,audio/mpeg"
+                accept=".mp3,.webm,audio/mpeg,audio/webm"
                 disabled={importingKind !== null}
                 onChange={event => {
                   if (event.target.files) {

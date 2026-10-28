@@ -46,7 +46,7 @@ afterEach(() => {
 
 /*
  * Tests for parseIndex: newest-first sorting, empty lists, duplicate IDs, and
- * invalid or mismatched dates.
+ * invalid dates.
  */
 describe('index validation', () => {
   it('sorts both formerly shared and not-shared exercises newest first', () => {
@@ -65,8 +65,18 @@ describe('index validation', () => {
     expect(() => parseIndex({ exercises: [summary, summary] })).toThrow('Duplicate')
   })
 
-  it.each(['2024-02-30', '2024-13-01', '2024-11-02', 'not a date'])('rejects date %s', date => {
+  it.each(['2024-02-30', '2024-13-01', 'not a date'])('rejects date %s', date => {
     expect(() => parseIndex({ exercises: [{ ...summary, date }] })).toThrow()
+  })
+
+  it('allows an opaque ID and a JSON filename that does not match it', () => {
+    const entry = {
+      ...summary,
+      id: '550e8400-e29b-41d4-a716-446655440000',
+      exerciseUrl: 'exercises/listening-lesson.json',
+    }
+
+    expect(parseIndex({ exercises: [entry] })).toEqual([entry])
   })
 })
 
@@ -78,6 +88,22 @@ describe('index validation', () => {
 describe('exercise validation', () => {
   it('preserves answer keys, sources, and plain lesson text', () => {
     expect(parseExercise(exercise, exercise.id)).toEqual(exercise)
+  })
+
+  it('allows an opaque ID and a media filename that does not match it', () => {
+    const value = {
+      ...exercise,
+      id: '550e8400-e29b-41d4-a716-446655440000',
+      mediaUrl: 'media/listening-lesson.mp3',
+    }
+
+    expect(parseExercise(value)).toEqual(value)
+  })
+
+  it('accepts a WebM media path', () => {
+    const value = { ...exercise, mediaUrl: 'media/listening-lesson.webm' }
+
+    expect(parseExercise(value)).toEqual(value)
   })
 
   it.each([-1, 2, 0.5, 'A', null])('rejects answer key %s', correctChoice => {
@@ -131,19 +157,33 @@ describe('drag-and-drop imports', () => {
     return new File([JSON.stringify(value)], name, { type: 'application/json' })
   }
 
-  function audioFile(name = '20241103.mp3') {
-    return new File(['audio'], name, { type: 'audio/mpeg' })
+  function audioFile(name = '20241103.mp3', type = 'audio/mpeg') {
+    return new File(['audio'], name, { type })
   }
 
   it('accepts independently loaded JSON and MP3 files with an arbitrary shared basename', async () => {
-    const importedJson = await prepareExerciseImport(exerciseFile('sample01.json'), 'json')
+    const guidExercise = { ...exercise, id: '550e8400-e29b-41d4-a716-446655440000' }
+    const importedJson = await prepareExerciseImport(
+      exerciseFile('sample01.json', guidExercise),
+      'json',
+    )
     expect(importedJson.id).toBe('sample01')
-    expect(importedJson.exercise).toEqual(exercise)
+    expect(importedJson.exercise).toEqual(guidExercise)
     expect(importedJson.json?.name).toBe('sample01.json')
 
     const importedAudio = await prepareExerciseImport(audioFile('sample01.mp3'), 'audio')
     expect(importedAudio.id).toBe('sample01')
     expect(importedAudio.audio?.name).toBe('sample01.mp3')
+  })
+
+  it('accepts a WebM file and pairs it by its basename', async () => {
+    const importedAudio = await prepareExerciseImport(
+      audioFile('sample01.webm', 'audio/webm'),
+      'audio',
+    )
+
+    expect(importedAudio.id).toBe('sample01')
+    expect(importedAudio.audio?.name).toBe('sample01.webm')
   })
 
   it('rejects the wrong file type', async () => {

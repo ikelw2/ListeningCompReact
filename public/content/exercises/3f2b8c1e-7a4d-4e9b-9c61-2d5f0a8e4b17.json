@@ -1,0 +1,69 @@
+{
+  "id": "3f2b8c1e-7a4d-4e9b-9c61-2d5f0a8e4b17",
+  "mediaUrl": "media/3f2b8c1e-7a4d-4e9b-9c61-2d5f0a8e4b17.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
+  "sources": [
+    "https://www.1tv.ru/shows/dobroe-utro/reportazh/svarka-delo-tonkoe-dobroe-utro-fragment-vypuska-ot-29-05-2020"
+  ],
+  "questions": [
+    {
+      "prompt": "What do the two individuals have in common?",
+      "choices": [
+        "interest in steampunk",
+        "their psychology of overcoming risk",
+        "found passion for an activity",
+        "did something for a close friend"
+      ],
+      "correctChoice": 2
+    },
+    {
+      "prompt": "At 1:37 what is meant by the phrase ради забавы?",
+      "choices": [
+        "to renew",
+        "to remember",
+        "to forget",
+        "for fun"
+      ],
+      "correctChoice": 3
+    }
+  ],
+  "paragraphs": [
+    {
+      "transcript": "Сергей Гмырин - непростой водолаз. Пятнадцать лет назад он выбрал редкую специальность - стал подводным сварщиком. Не слышали о таких? А как по вашему строят нефтяные платформы, прокладывают по дну трубопроводы. Под водой принцип сварки тот же, что и на суше, электрическая дуга не гаснет из-за газового пузыря. Но напряжение больше. Хотя все изолировано, риск получить удар током выше, вода отличный проводник, не зазеваешься.",
+      "translation": "Sergei Gmyrin is a difficult diver. Fifteen years ago, he chose a rare specialty - he became an underwater welder. Haven't heard of these? And how do you build oil platforms, lay pipelines along the bottom. Under water, the principle of welding is the same as on land, the electric arc does not go out due to the gas bubble. But there is more tension. Although everything is isolated, the risk of getting an electric shock is higher, water is an excellent conductor, you don’t gape [stop and daydream; stare blankly]."
+    },
+    {
+      "transcript": "Самоконтроль, в первую очередь это самоконтроль, это отсутствие паники, хладнокровие, и ясный ум.",
+      "translation": "Self-control, first of all, is self-control, it is the absence of panic, composure, and a clear mind."
+    },
+    {
+      "transcript": "Работать приходится в громоздском снаряжении, под большим давлением, да ещё практически в слепую, из-за плохой видимости, однажды Сергея вызвали на урал доставать рухнувший в воду мостю.",
+      "translation": "You have to work in bulky equipment, under great pressure, and even almost blind, due to poor visibility, once Sergey was called to the Urals to get a bridge that had collapsed into the water."
+    },
+    {
+      "transcript": "Представьте, вы в незнакомом месте закрытыми глазами где очень много рванного металла, где конструкции шатаются, и вы этого ничего не видите, и вам нужно это оттуда все убрать, со дна реки.",
+      "translation": "Imagine you are in an unfamiliar place with your eyes closed where there is a lot of torn metal, where structures are staggering, and you don’t see anything, and you need to remove everything from there, from the bottom of the river."
+    },
+    {
+      "transcript": "Если справился с такой задачкой, говорит Сергей, ничем другим больше заниматься не интересно. У него уже семьсот часов подводной сварки, а в другой профессий он себя не видеть.",
+      "translation": "If you have coped with such a task, Sergey says, it is not interesting to do anything else. He already has seven hundred hours of underwater welding, and he does not see himself in another profession."
+    },
+    {
+      "transcript": "Андрей Данилов из Астрахани доказывает, что сварка - это не только тяжелая работа. Его страсть - скульптуры, которые он создает при помощи сварочного аппарата, проволоки и старых деталей.",
+      "translation": "Andrey Danilov from Astrakhan proves that welding is not only hard work. His passion is sculptures, which he creates with a welding machine, wire and old parts."
+    },
+    {
+      "transcript": "Почему то всегда хотел паровоз? И вот как бы начал делать.",
+      "translation": "Why did [I] always want a steam locomotive? And here's how to start [I started?] doing it."
+    },
+    {
+      "transcript": "Сначала Андрей просто ради забавы сваривал железки попавшие подругу, теперь тщательно продумывает дизайн, подбирает материалы, на этот сундук потратил двести часов, но что не сделаешь ради друга? Друг он так, по-професси моряк, и вот пришла мысль, ну такую вот, морскую тематику сделать вот эти вот элементы. Но им тоже, там некоторые стемпанки.",
+      "translation": "At first, Andrey, just for fun, welded pieces of iron [his] girlfriend got, now he carefully thinks over the design, selects materials, he spent two hundred hours on this chest, but what won't you do for a friend's sake? It's [for] a friend, a sailor by profession, and then the idea came, well, such a marine theme to make these elements. But them too, there's some steampunk in there."
+    },
+    {
+      "transcript": "Теперь уже не может остановиться - идей много. Времени не всегда хватает: на основной работе он тоже сварщик.",
+      "translation": "Now he can't stop - there are a lot of ideas. There is never enough time: he is also a welder at his main job."
+    }
+  ]
+}

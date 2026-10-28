@@ -5,9 +5,9 @@ import { parseExercise, parseIndex } from '../src/content.ts'
 
 const root = fileURLToPath(new URL('../public/content/', import.meta.url))
 const index = parseIndex(JSON.parse(await readFile(path.join(root, 'index.json'), 'utf8')))
-const indexedIds = new Set(index.map(entry => entry.id))
+const indexedExerciseUrls = new Set(index.map(entry => entry.exerciseUrl))
 for (const name of await readdir(path.join(root, 'exercises'))) {
-  if (name.endsWith('.json') && !indexedIds.has(name.slice(0, -5))) {
+  if (name.endsWith('.json') && !indexedExerciseUrls.has(`exercises/${name}`)) {
     throw new Error(`Unindexed exercise: ${name}`)
   }
 }

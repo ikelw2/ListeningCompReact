@@ -1,7 +1,7 @@
 # Daily Practice (React)
 
 A static React/TypeScript rebuild of the original daily practice page. Exercises
-are imported manually from JSON and MP3 files and saved in browser storage; no
+are imported manually from JSON and MP3 or WebM files and saved in browser storage; no
 API, server database, jQuery, or production Node server is needed.
 
 ## Run locally
@@ -29,8 +29,8 @@ print an experimental-feature warning.
 
 ## Page behavior
 
-- Import exercise JSON and MP3 files independently using the two drop areas.
-  Matching filenames such as `sample01.json` and `sample01.mp3` combine into
+- Import exercise JSON and MP3 or WebM files independently using the two drop areas.
+  Matching filenames such as `sample01.json` and `sample01.webm` combine into
   one exercise; the basename does not need to use a date format.
 - Imported files are saved in IndexedDB. The dropdown restores saved exercises
   after a refresh, but no bundled exercise files load automatically.
@@ -38,7 +38,7 @@ print an experimental-feature warning.
   elapsed/duration feedback, and pitch-preserving playback speeds from 0.50x
   through 2.00x. A native seek slider is shown by default, with an option to
   display the waveform.
-- Use the **Clear Saved Exercises** link to delete all imported JSON and MP3
+- Use the **Clear Saved Exercises** link to delete all imported JSON and audio
   files after confirming the browser prompt.
 - Audio and Questions are checked when a lesson loads; Transcript and Source
   start unchecked. These sections use labeled checkboxes.
@@ -65,18 +65,20 @@ print an experimental-feature warning.
 `public/content/index.json` and the bundled exercise files remain available for
 content validation and test data, but the app does not load them at startup.
 
-Each index entry has `id` (YYYYMMDD), `date` (YYYY-MM-DD), `tags` (an array), and
-`exerciseUrl` (`exercises/{id}.json`).
+Each index entry has a unique nonempty `id` (GUIDs are supported), `date`
+(`YYYY-MM-DD`), `tags` (an array), and an `exerciseUrl` pointing to a JSON file
+in `exercises/`. The ID does not need to match the JSON filename.
 
 Each exercise has:
 
-- `id`: matching index ID.
-- `mediaUrl`: `media/{id}.mp3`, relative to the content directory.
+- `id`: matching index ID for bundled content; imported GUIDs are supported.
+- `mediaUrl`: an MP3 or WebM file in `media/`, relative to the content directory. Its
+  filename does not need to match the exercise ID.
 - `language`: BCP 47 language tag for the transcript, such as `ru`, `ja`, or
   `ar`.
 - `translationLanguage`: BCP 47 language tag for the translation, such as `en`.
 - `sources`: original source strings, including explanatory text where present.
-  HTTP(S) URLs within these strings become links.
+  URLs are displayed as plain text.
 - `questions`: `prompt`, `choices`, and zero-based `correctChoice`.
 - `paragraphs`: paired `transcript` and `translation` strings.
 
@@ -90,7 +92,7 @@ loading. Original wording, answer keys, source notes, and audio are preserved;
 this migration does not fact-check them.
 
 To test content in the app, manually import an exercise JSON file and its
-matching MP3. Missing files are supported, allowing lesson-only or audio-only
+matching MP3 or WebM audio file. Missing files are supported, allowing lesson-only or audio-only
 imports. Invalid IDs, unsupported markup, and invalid answer keys are rejected.
 
 ## Static deployment / GitHub Pages
@@ -102,7 +104,7 @@ root and publish `dist` as the Pages artifact.
 Vite uses `base: './'`, and content paths use that base, so the build works both
 at a domain root and below a project subdirectory. Open the deployment's root
 URL with a trailing slash. There are no client-side routes or SPA rewrite rules
-to configure. Serve MP3 files normally; range-request support enables seeking.
+to configure. Serve audio files normally; range-request support enables seeking.
 
 All published content and answer keys are public. Static hosting is not an
 offline feature. A GitHub Pages workflow is not included.

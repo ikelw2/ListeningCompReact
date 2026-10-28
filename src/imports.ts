@@ -1,5 +1,5 @@
 /*
- * This module validates imported JSON/MP3 files and persists them in IndexedDB.
+ * This module validates imported lesson/audio files and persists them in IndexedDB.
  * A shared filename basename is the storage key that pairs lesson and audio
  * files; it is independent of the exercise ID inside the JSON.
  */
@@ -101,13 +101,17 @@ export async function prepareExerciseImport(
   kind: ImportKind,
 ): Promise<ImportedExercise> {
   // Use the selected drop zone, not the browser-provided MIME type, as the intent.
-  const expectedExtension = kind === 'json' ? '.json' : '.mp3'
-  if (!file.name.toLowerCase().endsWith(expectedExtension)) {
-    throw new Error(`Choose one ${expectedExtension.toUpperCase().slice(1)} file.`)
+  const lowerName = file.name.toLowerCase()
+  const expectedExtensions = kind === 'json' ? ['.json'] : ['.mp3', '.webm']
+  const extension = expectedExtensions.find(candidate => lowerName.endsWith(candidate))
+  if (!extension) {
+    throw new Error(kind === 'json'
+      ? 'Choose one JSON file.'
+      : 'Choose one MP3 or WebM file.')
   }
-  // Files such as lesson.json and lesson.mp3 merge under the "lesson" key.
-  const basename = file.name.slice(0, -expectedExtension.length)
-  if (!basename) throw new Error(`The ${expectedExtension} file must have a filename.`)
+  // Files such as lesson.json and lesson.webm merge under the "lesson" key.
+  const basename = file.name.slice(0, -extension.length)
+  if (!basename) throw new Error(`The ${extension} file must have a filename.`)
   if (kind === 'audio') return { id: basename, audio: file }
 
   // Validate JSON before opening a write transaction so invalid files are never saved.

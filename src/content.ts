@@ -80,13 +80,11 @@ function nonemptyArray(value: unknown, label: string): unknown[] {
 /*
  * Domain-specific validators.
  *
- * Exercise IDs are dates in YYYYMMDD form. Lesson text is plain text, so
+ * Exercise IDs are opaque nonempty values. Lesson text is plain text, so
  * HTML-like tags are rejected rather than interpreted as formatting.
  */
 function id(value: unknown): string {
-  const result = text(value, 'Exercise ID')
-  if (!/^\d{8}$/.test(result)) throw new Error('Exercise ID must use YYYYMMDD.')
-  return result
+  return text(value, 'Exercise ID')
 }
 
 function lessonText(value: unknown, label: string): string {
@@ -134,9 +132,9 @@ export function contentUrl(path: string, base: string): string {
  * Validate content/index.json and convert it to ExerciseSummary objects.
  *
  * For each entry, this checks that:
- *   - the ID is a unique YYYYMMDD value;
- *   - the date is a real calendar date in YYYY-MM-DD form and matches the ID;
- *   - exerciseUrl points to the expected JSON file;
+ *   - the ID is a unique nonempty value;
+ *   - the date is a real calendar date in YYYY-MM-DD form;
+ *   - exerciseUrl points to a JSON file in the exercises folder;
  *   - every tag is nonempty text.
  *
  * A Set records IDs already seen so duplicates can be detected. Finally, the
@@ -154,12 +152,11 @@ export function parseIndex(value: unknown): ExerciseSummary[] {
     const parsedDate = new Date(`${date}T00:00:00Z`)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)
         || Number.isNaN(parsedDate.getTime())
-        || parsedDate.toISOString().slice(0, 10) !== date
-        || date.replaceAll('-', '') !== exerciseId) {
+        || parsedDate.toISOString().slice(0, 10) !== date) {
       throw new Error(`Invalid date for exercise ${exerciseId}.`)
     }
     const exerciseUrl = text(entry.exerciseUrl, 'exerciseUrl')
-    if (exerciseUrl !== `exercises/${exerciseId}.json`) {
+    if (!/^exercises\/[a-zA-Z0-9_.-]+\.json$/i.test(exerciseUrl)) {
       throw new Error(`Unexpected exerciseUrl for ${exerciseId}.`)
     }
     return {
@@ -176,7 +173,7 @@ export function parseIndex(value: unknown): ExerciseSummary[] {
  * Validate one exercise JSON file and convert it to an Exercise object.
  *
  * expectedId is the ID chosen in the UI, which guards against loading the
- * wrong file. The function also verifies the media path, source list,
+ * wrong indexed exercise. The function also verifies the media path, source list,
  * questions, answer keys, and transcript/translation paragraphs.
  *
  * correctChoice is a zero-based array index: 0 means the first choice, 1 the
@@ -189,7 +186,7 @@ export function parseExercise(value: unknown, expectedId?: string): Exercise {
     throw new Error('Exercise ID does not match the selection.')
   }
   const mediaUrl = text(data.mediaUrl, 'mediaUrl')
-  if (mediaUrl !== `media/${exerciseId}.mp3`) {
+  if (!/^media\/[a-zA-Z0-9_.-]+\.(?:mp3|webm)$/i.test(mediaUrl)) {
     throw new Error(`Unexpected mediaUrl for ${exerciseId}.`)
   }
   return {
