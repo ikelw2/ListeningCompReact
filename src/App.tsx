@@ -1,7 +1,7 @@
 /*
- * App is the top-level screen. It loads the exercise list, lets the user pick
- * an exercise, loads that exercise, manages display settings, and passes the
- * loaded exercise to ExerciseView for the interactive part of the page.
+ * App is the top-level screen. It restores browser-saved exercises, lets the
+ * user import and pick exercises, manages display settings, and passes a loaded
+ * lesson to ExerciseView for the interactive part of the page.
  *
  * React concepts used here:
  *   - useState stores values that affect what is displayed. Calling a setter
@@ -11,16 +11,14 @@
  *     editing document.body, which is outside this component's JSX.
  */
 import { useEffect, useState } from 'react'
-import { contentUrl, errorMessage, fetchJson, parseExercise, parseIndex } from './content'
-import type { Exercise, ExerciseSummary } from './content'
+import { errorMessage } from './content'
+import type { Exercise } from './content'
 import ExerciseView from './ExerciseView'
-
-/*
- * Vite provides the site's base path. This is "/" when the app is hosted at
- * the domain root, but can be something like "/listening-practice/" when
- * hosted in a subfolder.
- */
-const base = import.meta.env.BASE_URL
+import WaveformPlayer from './WaveformPlayer'
+import {
+  clearImportedExercises, importExerciseFile, loadImportedExercises,
+} from './imports'
+import type { ImportedExercise, ImportKind } from './imports'
 
 /*
  * A React component is a function that returns JSX. Whenever its state
@@ -29,79 +27,60 @@ const base = import.meta.env.BASE_URL
 export default function App() {
   /*
    * State for the page:
-   *   - index/indexError: the exercise list, or the reason it failed to load.
-   *   - selectedId: the value currently selected in the dropdown.
-   *   - exercise/exerciseError: the selected full exercise, or its error.
-   *   - *Attempt counters: changed by Retry buttons to rerun a fetch effect.
+   *   - imports: exercises restored from or saved to IndexedDB.
+   *   - selectedKey: the value currently selected in the dropdown.
+   *   - exercise/mediaSrc: the active lesson and optional browser audio URL.
    *   - fontSize/darkMode: user display preferences.
    *
    * useState returns [currentValue, setterFunction]. The <...> part tells
    * TypeScript which kinds of values that state may hold.
    *
-   * selected is not separate state; it is calculated from index and
-   * selectedId on every render. The ?. operator safely returns undefined if
-   * index has not loaded yet.
+   * selectedImport is not separate state; it is calculated from imports and
+   * selectedKey on every render.
    */
-  const [index, setIndex] = useState<ExerciseSummary[] | null>(null)
-  const [indexError, setIndexError] = useState('')
-  const [indexAttempt, setIndexAttempt] = useState(0)
-  const [selectedId, setSelectedId] = useState('')
+  const [selectedKey, setSelectedKey] = useState('')
   const [exercise, setExercise] = useState<Exercise | null>(null)
-  const [exerciseError, setExerciseError] = useState('')
-  const [exerciseAttempt, setExerciseAttempt] = useState(0)
+  const [mediaSrc, setMediaSrc] = useState('')
+  const [imports, setImports] = useState<ImportedExercise[]>([])
+  const [importError, setImportError] = useState('')
+  const [importStatus, setImportStatus] = useState('')
+  const [importingKind, setImportingKind] = useState<ImportKind | null>(null)
+  const [clearingImports, setClearingImports] = useState(false)
   const [fontSize, setFontSize] = useState<number | null>(null)
   const [darkMode, setDarkMode] = useState(false)
-  const selected = index?.find(entry => entry.id === selectedId)
+  const selectedImport = selectedKey.startsWith('imported:')
+    ? imports.find(entry => entry.id === selectedKey.slice('imported:'.length))
+    : undefined
 
-  /*
-   * Load content/index.json when App first appears, and again when Retry list
-   * increments indexAttempt. The dependency array [indexAttempt] tells React
-   * when to rerun this effect.
-   *
-   * AbortController cancels an unfinished request during cleanup. The returned
-   * function is the cleanup function; React calls it before rerunning the
-   * effect or when the component is removed. The aborted checks prevent an
-   * old request from updating state after it is no longer relevant.
-   */
   useEffect(() => {
-    const controller = new AbortController()
-    async function loadIndex() {
+    let active = true
+    async function restoreImports() {
       try {
-        const data = await fetchJson(`${base}content/index.json`, controller.signal)
-        if (!controller.signal.aborted) setIndex(parseIndex(data))
+        const stored = await loadImportedExercises()
+        if (active) setImports(stored.sort((a, b) => b.id.localeCompare(a.id)))
       } catch (error) {
-        if (!controller.signal.aborted) setIndexError(errorMessage(error))
+        if (active) setImportError(`Unable to restore imported exercises: ${errorMessage(error)}`)
       }
     }
-    void loadIndex()
-    return () => controller.abort()
-  }, [indexAttempt])
+    void restoreImports()
+    return () => {
+      active = false
+    }
+  }, [])
 
   /*
-   * Load the full exercise JSON whenever the selected exercise changes, or when
-   * Retry exercise increments exerciseAttempt. If nothing is selected, there is
-   * nothing to load.
-   *
-   * The selected value is copied into entry so the async function keeps using
-   * the exercise that started this request. The data is validated by
-   * parseExercise before it is stored in state.
+   * Load the selected browser-saved exercise and create a temporary URL for its
+   * audio file. Cleanup revokes that URL when another exercise is selected.
    */
   useEffect(() => {
-    if (!selected) return
-    const entry = selected
-    const controller = new AbortController()
-    async function loadExercise() {
-      try {
-        const data = await fetchJson(contentUrl(entry.exerciseUrl, base), controller.signal)
-        const parsed = parseExercise(data, entry.id)
-        if (!controller.signal.aborted) setExercise(parsed)
-      } catch (error) {
-        if (!controller.signal.aborted) setExerciseError(errorMessage(error))
-      }
+    if (!selectedImport) return
+    const objectUrl = selectedImport.audio ? URL.createObjectURL(selectedImport.audio) : ''
+    setExercise(selectedImport.exercise ?? null)
+    setMediaSrc(objectUrl)
+    return () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-    void loadExercise()
-    return () => controller.abort()
-  }, [selected, exerciseAttempt])
+  }, [selectedImport])
 
   /*
    * Dark mode styles are applied with a class on <body>, which lives outside
@@ -118,10 +97,50 @@ export default function App() {
    * exercise/error immediately so stale content is not displayed while the
    * effect above loads the newly selected exercise.
    */
-  function selectExercise(id: string) {
-    setSelectedId(id)
+  function selectExercise(key: string) {
+    setSelectedKey(key)
     setExercise(null)
-    setExerciseError('')
+    setMediaSrc('')
+  }
+
+  async function handleImport(files: File[], kind: ImportKind) {
+    setImportError('')
+    setImportStatus('')
+    if (files.length !== 1) {
+      setImportError(`Choose exactly one ${kind === 'json' ? 'JSON' : 'MP3'} file.`)
+      return
+    }
+    setImportingKind(kind)
+    try {
+      const imported = await importExerciseFile(files[0], kind)
+      setImports(current => [
+        imported,
+        ...current.filter(entry => entry.id !== imported.id),
+      ].sort((a, b) => b.id.localeCompare(a.id)))
+      selectExercise(`imported:${imported.id}`)
+      setImportStatus(`Loaded ${files[0].name}.`)
+    } catch (error) {
+      setImportError(errorMessage(error))
+    } finally {
+      setImportingKind(null)
+    }
+  }
+
+  async function handleClearImports() {
+    if (!globalThis.confirm('Clear exercise files saved to browser?')) return
+    setImportError('')
+    setImportStatus('')
+    setClearingImports(true)
+    try {
+      await clearImportedExercises()
+      selectExercise('')
+      setImports([])
+      setImportStatus('Cleared all exercise files saved to this browser.')
+    } catch (error) {
+      setImportError(`Unable to clear saved exercises: ${errorMessage(error)}`)
+    } finally {
+      setClearingImports(false)
+    }
   }
 
   /*
@@ -138,24 +157,28 @@ export default function App() {
   return (
     <main style={fontSize === null ? undefined : { fontSize }}>
       <h1 className="visually-hidden">Daily Practice</h1>
-      <header className="top-line">
+      <div className="top-panel">
+        <header className="top-line">
         <label className="visually-hidden" htmlFor="exercise-picker">Choose an exercise</label>
         <select
           id="exercise-picker"
-          className={exerciseError ? 'load-failure' : exercise ? 'load-success' : ''}
-          value={selectedId}
-          disabled={index === null || index.length === 0}
+          value={selectedKey}
+          disabled={!imports.length}
           onChange={event => selectExercise(event.target.value)}
         >
-          <option value="">Choose an exercise</option>
-          {index?.map(entry => (
-            <option key={entry.id} value={entry.id}>{entry.date}</option>
+          <option value="">{imports.length ? 'Load a Saved Exercise' : 'No exercises saved'}</option>
+          {imports.map(entry => (
+            <option key={`imported:${entry.id}`} value={`imported:${entry.id}`}>
+              {entry.id} ({entry.json && entry.audio
+                ? 'lesson + audio'
+                : entry.json ? 'lesson only' : 'audio only'})
+            </option>
           ))}
         </select>
         <div className="display-controls">
-          <label className="visually-hidden" htmlFor="text-size">Text size</label>
           <input
             id="text-size"
+            className="text-size-control"
             type="range"
             min="4"
             max="40"
@@ -163,20 +186,90 @@ export default function App() {
             value={fontSize ?? 16}
             onChange={event => setFontSize(Number(event.target.value))}
           />
+          <label className="font-size-label" htmlFor="text-size">Font Size</label>
+          <label className="toggle-control dark-mode-toggle">
+            <input
+              type="checkbox"
+              checked={darkMode}
+              onChange={event => setDarkMode(event.target.checked)}
+            />
+            Dark Mode
+          </label>
+        </div>
+        </header>
+
+        <div className="drop-zone-group">
+        <label
+          className="drop-zone"
+          onDragOver={event => event.preventDefault()}
+          onDrop={event => {
+            event.preventDefault()
+            if (!importingKind) {
+              void handleImport(Array.from(event.dataTransfer.files), 'json')
+            }
+          }}
+        >
+          <strong>{importingKind === 'json' ? 'Loading JSON...' : 'Drop exercise JSON here'}</strong>
+          <span className="file-name">{selectedImport?.json?.name ?? 'No JSON loaded'}</span>
+          <input
+            className="visually-hidden"
+            type="file"
+            accept=".json,application/json"
+            disabled={importingKind !== null}
+            onChange={event => {
+              if (event.target.files) {
+                void handleImport(Array.from(event.target.files), 'json')
+              }
+              event.target.value = ''
+            }}
+          />
+        </label>
+        <label
+          className="drop-zone"
+          onDragOver={event => event.preventDefault()}
+          onDrop={event => {
+            event.preventDefault()
+            if (!importingKind) {
+              void handleImport(Array.from(event.dataTransfer.files), 'audio')
+            }
+          }}
+        >
+          <strong>{importingKind === 'audio' ? 'Loading MP3...' : 'Drop MP3 audio here'}</strong>
+          <span className="file-name">{selectedImport?.audio?.name ?? 'No MP3 loaded'}</span>
+          <input
+            className="visually-hidden"
+            type="file"
+            accept=".mp3,audio/mpeg"
+            disabled={importingKind !== null}
+            onChange={event => {
+              if (event.target.files) {
+                void handleImport(Array.from(event.target.files), 'audio')
+              }
+              event.target.value = ''
+            }}
+          />
+        </label>
+        </div>
+        <p className="hint">
+          Load a saved exercise, or drag and drop files to begin. Matching filenames combine into
+          one exercise. A different filename unloads the current pair. Imported files are saved in
+          this browser.{' '}
           <button
             type="button"
-            title="Toggle dark mode"
-            aria-label="Dark mode"
-            aria-pressed={darkMode}
-            onClick={() => setDarkMode(value => !value)}
-          >&#9680;</button>
-        </div>
-      </header>
+            className="clear-imports-link"
+            title="Clear Saved Exercises"
+            disabled={importingKind !== null || clearingImports}
+            onClick={() => void handleClearImports()}
+          >Clear Saved Exercises</button>
+        </p>
+        {importStatus && <p role="status" className="success">{importStatus}</p>}
+        {importError && <p role="alert" className="error">{importError}</p>}
+      </div>
 
       {/*
         * Conditional rendering. In JSX, "condition && <element />" displays the
         * element only when the condition is truthy. These blocks show loading,
-        * empty, error, tag, and retry states as data loads.
+        * empty, error, and retry states as data loads.
         *
         * Retry buttons clear the error and increment an attempt counter. That
         * change causes the matching useEffect above to fetch again.
@@ -185,30 +278,13 @@ export default function App() {
         * tells React to create a fresh ExerciseView for each exercise, which
         * resets toggles and selected answers from the previous exercise.
         */}
-      {index === null && !indexError && <p role="status">Loading exercises...</p>}
-      {indexError && (
-        <div role="alert" className="error">
-          <p>Unable to load the exercise list: {indexError}</p>
-          <button type="button" onClick={() => {
-            setIndexError('')
-            setIndexAttempt(value => value + 1)
-          }}>Retry list</button>
-        </div>
+      {exercise
+        && <ExerciseView key={selectedKey} exercise={exercise} mediaSrc={mediaSrc || undefined} />}
+      {selectedImport && !exercise && mediaSrc && (
+        <section className="section media-section" aria-label={`Audio ${selectedImport.id}`}>
+          <WaveformPlayer src={mediaSrc} />
+        </section>
       )}
-      {index?.length === 0 && <p>No exercises are available yet.</p>}
-      {!!index?.length && !selected && <p className="hint">Choose an exercise to begin.</p>}
-      {selected && <p className="tags">{selected.tags.join(', ')}</p>}
-      {selected && !exercise && !exerciseError && <p role="status">Loading exercise...</p>}
-      {exerciseError && (
-        <div role="alert" className="error">
-          <p>Unable to load this exercise: {exerciseError}</p>
-          <button type="button" onClick={() => {
-            setExerciseError('')
-            setExerciseAttempt(value => value + 1)
-          }}>Retry exercise</button>
-        </div>
-      )}
-      {exercise && <ExerciseView key={exercise.id} exercise={exercise} base={base} />}
     </main>
   )
 }

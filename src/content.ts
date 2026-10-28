@@ -78,9 +78,8 @@ function nonemptyArray(value: unknown, label: string): unknown[] {
 /*
  * Domain-specific validators.
  *
- * Exercise IDs are dates in YYYYMMDD form. Rich text may contain only the old
- * <b> and <u> formatting tags; any other HTML-like tag is rejected. The regex
- * first removes allowed tags, then checks whether any other <...> tag remains.
+ * Exercise IDs are dates in YYYYMMDD form. Lesson text is plain text, so
+ * HTML-like tags are rejected rather than interpreted as formatting.
  */
 function id(value: unknown): string {
   const result = text(value, 'Exercise ID')
@@ -88,10 +87,10 @@ function id(value: unknown): string {
   return result
 }
 
-function richText(value: unknown, label: string): string {
+function lessonText(value: unknown, label: string): string {
   const result = text(value, label)
-  if (/<[^>]*>/.test(result.replace(/<\/?[bu]>/gi, ''))) {
-    throw new Error(`${label} only supports <b> and <u> formatting.`)
+  if (/<[^>]*>/.test(result)) {
+    throw new Error(`${label} does not support HTML formatting.`)
   }
   return result
 }
@@ -99,7 +98,7 @@ function richText(value: unknown, label: string): string {
 /*
  * Build a URL for a file in public/content.
  *
- * Paths must be relative paths such as "audio/20241103.mp3". Absolute paths,
+ * Paths must be relative paths such as "media/20241103.mp3". Absolute paths,
  * full URLs, and "." or ".." segments are rejected so JSON data cannot point
  * outside the content folder.
  *
@@ -160,18 +159,20 @@ export function parseIndex(value: unknown): ExerciseSummary[] {
  * Validate one exercise JSON file and convert it to an Exercise object.
  *
  * expectedId is the ID chosen in the UI, which guards against loading the
- * wrong file. The function also verifies the audio path, source list,
+ * wrong file. The function also verifies the media path, source list,
  * questions, answer keys, and transcript/translation paragraphs.
  *
  * correctChoice is a zero-based array index: 0 means the first choice, 1 the
  * second, and so on. It must be a whole number that points to an actual choice.
  */
-export function parseExercise(value: unknown, expectedId: string): Exercise {
+export function parseExercise(value: unknown, expectedId?: string): Exercise {
   const data = record(value, 'Exercise')
   const exerciseId = id(data.id)
-  if (exerciseId !== expectedId) throw new Error('Exercise ID does not match the selection.')
+  if (expectedId !== undefined && exerciseId !== expectedId) {
+    throw new Error('Exercise ID does not match the selection.')
+  }
   const mediaUrl = text(data.mediaUrl, 'mediaUrl')
-  if (mediaUrl !== `audio/${exerciseId}.mp3`) {
+  if (mediaUrl !== `media/${exerciseId}.mp3`) {
     throw new Error(`Unexpected mediaUrl for ${exerciseId}.`)
   }
   return {
@@ -181,20 +182,20 @@ export function parseExercise(value: unknown, expectedId: string): Exercise {
     questions: nonemptyArray(data.questions, 'questions').map((item, index) => {
       const question = record(item, `Question ${index + 1}`)
       const choices = nonemptyArray(question.choices, 'choices')
-        .map(choice => richText(choice, 'Choice'))
+        .map(choice => lessonText(choice, 'Choice'))
       if (choices.length < 2) throw new Error('Each question needs at least two choices.')
       const correctChoice = question.correctChoice
       if (typeof correctChoice !== 'number' || !Number.isInteger(correctChoice)
           || correctChoice < 0 || correctChoice >= choices.length) {
         throw new Error(`Invalid answer key for question ${index + 1}.`)
       }
-      return { prompt: richText(question.prompt, 'Prompt'), choices, correctChoice }
+      return { prompt: lessonText(question.prompt, 'Prompt'), choices, correctChoice }
     }),
     paragraphs: nonemptyArray(data.paragraphs, 'paragraphs').map(item => {
       const paragraph = record(item, 'Paragraph')
       return {
-        transcript: richText(paragraph.transcript, 'Transcript'),
-        translation: richText(paragraph.translation, 'Translation'),
+        transcript: lessonText(paragraph.transcript, 'Transcript'),
+        translation: lessonText(paragraph.translation, 'Translation'),
       }
     }),
   }
@@ -207,8 +208,7 @@ export function parseExercise(value: unknown, expectedId: string): Exercise {
  * HTTP failures such as 404 as errors. The AbortSignal lets React cancel a
  * request if the user selects something else or the component goes away.
  *
- * errorMessage converts any thrown value into display text. plainText removes
- * the allowed <b>/<u> tags for clipboard text.
+ * errorMessage converts any thrown value into display text.
  */
 export async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(url, { signal })
@@ -218,10 +218,6 @@ export async function fetchJson(url: string, signal: AbortSignal): Promise<unkno
 
 export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
-}
-
-export function plainText(value: string): string {
-  return value.replace(/<\/?[bu]>/gi, '')
 }
 
 /*
@@ -234,8 +230,8 @@ export function plainText(value: string): string {
 export function questionsForCopy(exercise: Exercise): string {
   const questions = exercise.questions.map((question, index) => {
     const choices = question.choices.map((choice, choiceIndex) =>
-      `${String.fromCharCode(65 + choiceIndex)}. ${plainText(choice)}`)
-    return `${index + 1}. ${plainText(question.prompt)}\n\n${choices.join('\n')}`
+      `${String.fromCharCode(65 + choiceIndex)}. ${choice}`)
+    return `${index + 1}. ${question.prompt}\n\n${choices.join('\n')}`
   })
   return `(L) ${exercise.sources.join(' ')}\n\n${questions.join('\n\n')}\n`
 }

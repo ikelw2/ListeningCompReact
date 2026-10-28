@@ -8,16 +8,12 @@
  *   - it.each([...]) runs the same test once for each value.
  *   - expect(value).toEqual(...) or .toThrow(...) checks the expected result.
  *
- * React's server renderer turns a component into an HTML string so its output
- * can be inspected.
  */
-import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   contentUrl, fetchJson, parseExercise, parseIndex, questionsForCopy,
 } from './content'
-import { RichText } from './ExerciseView'
+import { prepareExerciseImport } from './imports'
 
 /*
  * Reusable valid sample data. Individual tests copy these objects and change
@@ -35,10 +31,10 @@ const summary = {
 }
 const exercise = {
   id: '20241103',
-  mediaUrl: 'audio/20241103.mp3',
+  mediaUrl: 'media/20241103.mp3',
   sources: ['https://example.org/source'],
-  questions: [{ prompt: '<b>Where?</b>', choices: ['Riga', 'Paris'], correctChoice: 1 }],
-  paragraphs: [{ transcript: '<u>Original</u>', translation: 'Translation' }],
+  questions: [{ prompt: 'Where?', choices: ['Riga', 'Paris'], correctChoice: 1 }],
+  paragraphs: [{ transcript: 'Original', translation: 'Translation' }],
 }
 
 afterEach(() => vi.unstubAllGlobals())
@@ -75,7 +71,7 @@ describe('index validation', () => {
  * test confirms the app is not limited to five questions or choices.
  */
 describe('exercise validation', () => {
-  it('preserves answer keys, sources, and formatting', () => {
+  it('preserves answer keys, sources, and plain lesson text', () => {
     expect(parseExercise(exercise, exercise.id)).toEqual(exercise)
   })
 
@@ -104,6 +100,37 @@ describe('exercise validation', () => {
   })
 })
 
+describe('drag-and-drop imports', () => {
+  function exerciseFile(name = '20241103.json', value: unknown = exercise) {
+    return new File([JSON.stringify(value)], name, { type: 'application/json' })
+  }
+
+  function audioFile(name = '20241103.mp3') {
+    return new File(['audio'], name, { type: 'audio/mpeg' })
+  }
+
+  it('accepts independently loaded JSON and MP3 files with an arbitrary shared basename', async () => {
+    const importedJson = await prepareExerciseImport(exerciseFile('sample01.json'), 'json')
+    expect(importedJson.id).toBe('sample01')
+    expect(importedJson.exercise).toEqual(exercise)
+    expect(importedJson.json?.name).toBe('sample01.json')
+
+    const importedAudio = await prepareExerciseImport(audioFile('sample01.mp3'), 'audio')
+    expect(importedAudio.id).toBe('sample01')
+    expect(importedAudio.audio?.name).toBe('sample01.mp3')
+  })
+
+  it('rejects the wrong file type', async () => {
+    await expect(prepareExerciseImport(audioFile(), 'json')).rejects.toThrow('JSON')
+  })
+
+  it('still validates the exercise JSON independently of its filename', async () => {
+    await expect(prepareExerciseImport(
+      exerciseFile('lesson.json', { ...exercise, questions: [] }), 'json',
+    )).rejects.toThrow('empty')
+  })
+})
+
 /*
  * Tests for URLs and network loading. contentUrl must work at different
  * hosting base paths and reject paths outside public/content.
@@ -114,10 +141,10 @@ describe('exercise validation', () => {
  */
 describe('static hosting and fetching', () => {
   it.each(['/', '/listening-practice/', './'])('resolves URLs below base %s', base => {
-    expect(contentUrl(exercise.mediaUrl, base)).toBe(`${base}content/audio/20241103.mp3`)
+    expect(contentUrl(exercise.mediaUrl, base)).toBe(`${base}content/media/20241103.mp3`)
   })
 
-  it.each(['../audio/file.mp3', '/audio/file.mp3', 'https://example.org/file.mp3'])(
+  it.each(['../media/file.mp3', '/media/file.mp3', 'https://example.org/file.mp3'])(
     'rejects unexpected path %s', path => {
       expect(() => contentUrl(path, './')).toThrow('relative content path')
     },
@@ -134,27 +161,10 @@ describe('static hosting and fetching', () => {
   })
 })
 
-/*
- * Tests for output seen by the user. The first checks exact clipboard text.
- *
- * The second renders RichText to an HTML string. createElement(RichText, ...)
- * is the non-JSX form of <RichText text="..." />. The assertions confirm that
- * <b>/<u> become styles, while an <img> tag is escaped as text and cannot run.
- */
 describe('presentation and copy', () => {
   it('copies the original message shape without markup, answers, or transcript', () => {
     expect(questionsForCopy(exercise)).toBe(
       '(L) https://example.org/source\n\n1. Where?\n\nA. Riga\nB. Paris\n',
     )
-  })
-
-  it('renders legacy bold and uppercase underline tags as safe React text', () => {
-    const html = renderToStaticMarkup(createElement(RichText, {
-      text: '<b>bold <U>both</u></b> <img src=x onerror=alert(1)>',
-    }))
-    expect(html).toContain('font-weight:bold')
-    expect(html).toContain('text-decoration:underline')
-    expect(html).toContain('&lt;img')
-    expect(html).not.toContain('<img')
   })
 })

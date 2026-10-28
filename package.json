@@ -14,8 +14,10 @@
     "validate-content": "node --experimental-strip-types scripts/validate-content.ts"
   },
   "dependencies": {
+    "@wavesurfer/react": "^1.0.12",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "wavesurfer.js": "^8.0.3"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,8 +1,8 @@
 # Daily Practice (React)
 
-A static React/TypeScript rebuild of the original daily practice page. A dropdown
-replaces the calendar. JSON and MP3 files are served directly; no API, database,
-jQuery, or production Node server is needed.
+A static React/TypeScript rebuild of the original daily practice page. Exercises
+are imported manually from JSON and MP3 files and saved in browser storage; no
+API, server database, jQuery, or production Node server is needed.
 
 ## Run locally
 
@@ -14,8 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Do not open the HTML directly from disk:
-the browser needs HTTP hosting to fetch JSON.
+Open the local URL printed by Vite. Do not open the HTML directly from disk.
 
 ```powershell
 npm test
@@ -30,13 +29,24 @@ print an experimental-feature warning.
 
 ## Page behavior
 
-- Choose an exercise by date, newest first. Nothing loads automatically.
-- The music and question buttons expand their sections.
-- Select radio-button answers, then use the checkmark to underline correct
+- Import exercise JSON and MP3 files independently using the two drop areas.
+  Matching filenames such as `sample01.json` and `sample01.mp3` combine into
+  one exercise; the basename does not need to use a date format.
+- Imported files are saved in IndexedDB. The dropdown restores saved exercises
+  after a refresh, but no bundled exercise files load automatically.
+- Audio uses a full-width WaveSurfer.js waveform with play/pause, seeking,
+  elapsed/duration feedback, and pitch-preserving playback speeds from 0.50x
+  through 2.00x. A native seek slider is shown by default, with an option to
+  display the waveform.
+- Use the **Clear Saved Exercises** link to delete all imported JSON and MP3
+  files after confirming the browser prompt.
+- Audio and Questions are checked when a lesson loads; Transcript and Source
+  start unchecked. These sections use labeled checkboxes.
+- Select radio-button answers, then use **Show Answers** to underline correct
   choices and disable selection. Click again to hide the answers and re-enable
   selection. There is no score or submission.
-- The transcript button shows paired Russian/English paragraphs. The source
-  button shows links, including explanatory source text.
+- **Transcript** displays paired Russian/English paragraphs above the questions.
+  **Source** displays links beneath the questions.
 - Copy sends sources, questions, and choices to the clipboard, not answers or
   transcripts. Clipboard access needs HTTPS or localhost and browser permission;
   failures are displayed.
@@ -44,13 +54,11 @@ print an experimental-feature warning.
   slider value matches the original page's normal 16px browser text size rather
   than its previously unsynchronized 12px slider.
 - Changing exercises resets selections, expanded sections, and playback.
-  Hiding the audio section alone does not stop playback, matching the original.
 
 ## Content
 
-`public/content/index.json` combines the original shared/not-shared lists.
-It includes all 19 real exercises, with no shared-status distinction. The legacy
-20221201 TODO entry is excluded because it has no exercise file.
+`public/content/index.json` and the bundled exercise files remain available for
+content validation and test data, but the app does not load them at startup.
 
 Each index entry has `id` (YYYYMMDD), `date` (YYYY-MM-DD), `tags` (an array), and
 `exerciseUrl` (`exercises/{id}.json`).
@@ -58,22 +66,20 @@ Each index entry has `id` (YYYYMMDD), `date` (YYYY-MM-DD), `tags` (an array), an
 Each exercise has:
 
 - `id`: matching index ID.
-- `mediaUrl`: `audio/{id}.mp3`, relative to the content directory.
+- `mediaUrl`: `media/{id}.mp3`, relative to the content directory.
 - `sources`: original source strings, including explanatory text where present.
   HTTP(S) URLs within these strings become links.
 - `questions`: `prompt`, `choices`, and zero-based `correctChoice`.
 - `paragraphs`: paired `transcript` and `translation` strings.
 
-Only `<b>` and `<u>` formatting is supported in questions and paragraphs,
-including uppercase legacy tags. It is rendered as escaped React text with
-formatting, never injected as arbitrary HTML. Original wording, answer keys,
-source notes, and audio are preserved; this migration does not fact-check them.
+Questions, choices, transcripts, and translations are plain text. HTML-like
+formatting tags are rejected during validation and are never injected into the
+page. Original wording, answer keys, source notes, and audio are preserved;
+this migration does not fact-check them.
 
-To add content, create the exercise JSON and matching MP3, then add its index
-entry. Run `npm run validate-content` and redeploy. Missing files, duplicate IDs,
-invalid dates, unsupported markup, and invalid answer keys fail validation.
-An empty exercise index is supported. Validation also reports unindexed
-exercise files.
+To test content in the app, manually import an exercise JSON file and its
+matching MP3. Missing files are supported, allowing lesson-only or audio-only
+imports. Invalid IDs, unsupported markup, and invalid answer keys are rejected.
 
 ## Static deployment / GitHub Pages
 
