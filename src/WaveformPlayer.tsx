@@ -1,7 +1,15 @@
+/*
+ * WaveformPlayer keeps WaveSurfer mounted in both visual modes so playback
+ * continues while switching between the native scrubber and waveform.
+ * Canvas colors, renderer dimensions, and bar geometry are WaveSurfer options
+ * and cannot be expressed reliably through the page stylesheet. The DOM-based
+ * cursor can use a theme-aware CSS variable.
+ */
 import { useState } from 'react'
 import WavesurferPlayer from '@wavesurfer/react'
 import type WaveSurfer from 'wavesurfer.js'
 
+// Present WaveSurfer's second-based times as a stable minutes:seconds display.
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds)) return '0:00'
   const wholeSeconds = Math.max(0, Math.floor(seconds))
@@ -10,7 +18,10 @@ function formatTime(seconds: number): string {
 }
 
 export default function WaveformPlayer({ src }: { src: string }) {
+  // Keep the WaveSurfer instance so the custom controls can call its playback API.
   const [wavesurfer, setWavesurfer] = useState<WaveSurfer | null>(null)
+
+  // These values mirror WaveSurfer events and drive the React controls.
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -21,6 +32,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
 
   return (
     <div className="waveform-player">
+      {/* Hiding this container leaves WaveSurfer mounted so audio state is preserved. */}
       <div className="waveform-visual" hidden={!showWave}>
         <WavesurferPlayer
           url={src}
@@ -35,6 +47,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
           normalize
           dragToSeek
           onReady={instance => {
+            // A newly loaded source resets timing and receives the selected rate.
             setWavesurfer(instance)
             setDuration(instance.getDuration())
             setCurrentTime(0)
@@ -53,6 +66,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
         />
       </div>
       {!showWave && (
+        // This native range control is an alternate view of the same WaveSurfer timeline.
         <input
           className="audio-scrubber"
           type="range"
@@ -64,6 +78,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
           disabled={!wavesurfer || !!error}
           onChange={event => {
             const time = Number(event.target.value)
+            // Update immediately for responsive UI, then seek the audio engine.
             setCurrentTime(time)
             wavesurfer?.setTime(time)
           }}
@@ -87,6 +102,7 @@ export default function WaveformPlayer({ src }: { src: string }) {
           onChange={event => {
             const rate = Number(event.target.value)
             setPlaybackRate(rate)
+            // The second argument requests pitch preservation at the new rate.
             wavesurfer?.setPlaybackRate(rate, true)
           }}
         >
@@ -104,12 +120,13 @@ export default function WaveformPlayer({ src }: { src: string }) {
             checked={showWave}
             onChange={event => setShowWave(event.target.checked)}
           />
-          Show Wave
+          Waveform
         </label>
       </div>
       {error && (
         <p role="alert" className="error">
           {error}{' '}
+          {/* Preserve access to the original file if WaveSurfer cannot decode it. */}
           <a href={src} target="_blank" rel="noopener noreferrer">Open audio file</a>
         </p>
       )}

@@ -45,6 +45,8 @@ print an experimental-feature warning.
 - Select radio-button answers, then use **Show Answers** to underline correct
   choices and disable selection. Click again to hide the answers and re-enable
   selection. There is no score or submission.
+- Answer choices are shuffled once when a lesson loads. The answer key follows
+  the correct choice, and copied questions use the same displayed order. There is no score or submission.
 - **Transcript** displays paired Russian/English paragraphs above the questions.
   **Source** displays links beneath the questions.
 - Copy sends sources, questions, and choices to the clipboard, not answers or

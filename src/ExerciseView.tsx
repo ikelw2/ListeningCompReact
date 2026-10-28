@@ -1,22 +1,13 @@
 /*
- * ExerciseView displays one already-loaded exercise: audio, questions, answer
- * reveal, transcript, translation, and source links. App owns the loading
- * logic; this component owns interactions inside the exercise.
- *
- * "import type" imports TypeScript types only. They help catch mistakes while
- * editing/building and are removed from the browser JavaScript.
+ * ExerciseView owns the controls and answer state for one loaded lesson.
+ * App remounts it when the selection changes, so lesson-local state resets.
  */
 import { useState } from 'react'
-import { errorMessage, questionsForCopy } from './content'
+import { errorMessage, questionsForCopy, shuffleAnswerChoices } from './content'
 import type { Exercise } from './content'
 import WaveformPlayer from './WaveformPlayer'
 
-/*
- * SourceText turns any http:// or https:// URLs in a source string into links.
- * Other text is displayed normally. target="_blank" opens the link in a new
- * tab, and rel="noopener noreferrer" prevents the new page from controlling
- * this page through window.opener.
- */
+// Turn URLs embedded in source notes into safe external links.
 function SourceText({ text }: { text: string }) {
   return text.split(/(https?:\/\/[^\s]+)/g).map((part, index) =>
     /^https?:\/\//.test(part)
@@ -24,19 +15,6 @@ function SourceText({ text }: { text: string }) {
       : <span key={index}>{part}</span>)
 }
 
-/*
- * The main exercise component receives the exercise data and site base path
- * from App as props.
- *
- * Each useState value stores part of the UI state:
- *   - show* booleans decide whether each section is visible.
- *   - answers stores the selected choice for each question; null means none.
- *   - copy* values store feedback for clipboard actions, and copying disables
- *     the button while copying is in progress.
- *
- * The function passed to useState for answers runs only on the first render,
- * creating one null value per question.
- */
 export default function ExerciseView({
   exercise,
   mediaSrc,
@@ -44,23 +22,23 @@ export default function ExerciseView({
   exercise: Exercise
   mediaSrc?: string
 }) {
+  // Visibility state is local to this lesson and resets when App changes its key.
   const [showMedia, setShowMedia] = useState(true)
   const [showQuestions, setShowQuestions] = useState(true)
   const [showTranscript, setShowTranscript] = useState(false)
   const [showSource, setShowSource] = useState(false)
   const [showAnswers, setShowAnswers] = useState(false)
+
+  // Shuffle once per mount; the helper moves each answer key with its choice.
+  const [questions] = useState(() => shuffleAnswerChoices(exercise.questions))
+
+  // Each array position corresponds to the question at the same shuffled index.
   const [answers, setAnswers] = useState<(number | null)[]>(() =>
-    exercise.questions.map(() => null))
+    questions.map(() => null))
   const [copyError, setCopyError] = useState('')
   const [copying, setCopying] = useState(false)
   const answersButtonLabel = showAnswers ? 'Hide Answers' : 'Show Answers'
 
-  /*
-   * Copy the formatted questions to the clipboard. Clear previous messages,
-   * mark copying as active, then show either a success or error message.
-   * finally always runs, so the button is re-enabled whether copying succeeds
-   * or fails. The clipboard API is only available in supported, secure pages.
-   */
   async function copyQuestions() {
     setCopyError('')
     setCopying(true)
@@ -68,7 +46,8 @@ export default function ExerciseView({
       if (!navigator.clipboard?.writeText) {
         throw new Error('Clipboard access requires HTTPS or localhost and a supported browser.')
       }
-      await navigator.clipboard.writeText(questionsForCopy(exercise))
+      // Copy the stable shuffled order so the clipboard matches the visible lesson.
+      await navigator.clipboard.writeText(questionsForCopy({ ...exercise, questions }))
     } catch (error) {
       setCopyError(`Could not copy questions: ${errorMessage(error)}`)
     } finally {
@@ -76,20 +55,10 @@ export default function ExerciseView({
     }
   }
 
-  /*
-   * Render the exercise. Buttons update state, and React updates the page to
-   * match. The hidden attribute shows or hides sections without removing their
-   * contents from React. aria-* attributes describe the controls to screen
-   * readers, for example whether a toggle is currently expanded or pressed.
-   *
-   * Toggle setters use the previous state value to flip a boolean.
-   */
   return (
     <article aria-label={`Exercise ${exercise.id}`}>
-      {/*
-        * Section controls use checkboxes whose checked state matches visibility.
-        */}
-      <div className="section admin-section">
+      {/* Keep hidden sections mounted so their local input and audio state remain intact. */}
+      <div className="section">
         {mediaSrc && (
           <label className="toggle-control media-toggle">
             <input
@@ -130,7 +99,6 @@ export default function ExerciseView({
         </label>
       </div>
 
-      {/* Audio section. WaveformPlayer owns loading, playback, seeking, and errors. */}
       {mediaSrc && (
         <section
           id="exercise-media" className="section media-section"
@@ -140,40 +108,29 @@ export default function ExerciseView({
         </section>
       )}
 
-      {/* Transcript and translation appear above the questions when requested. */}
       <section
         id="exercise-transcript" className="section transcript-section"
         aria-label="Transcript and translation" hidden={!showTranscript}
       >
         {exercise.paragraphs.map((paragraph, index) => (
           <div className="transcript-row" key={index}>
-            <div className="transcript-column" lang="ru">{paragraph.transcript}</div>
+            <div lang="ru">{paragraph.transcript}</div>
             <div className="translation-column" lang="en">{paragraph.translation}</div>
           </div>
         ))}
       </section>
 
-      {/*
-        * Question section. map() works like a loop that returns JSX, creating a
-        * fieldset for each question and a radio button for each choice.
-        *
-        * Radio buttons are controlled by the answers array. When one changes,
-        * setAnswers creates a new array with only that question's answer
-        * updated. React state should be replaced with new arrays/objects rather
-        * than changed in place so React can detect the update.
-        *
-        * After Show answers is pressed, inputs are disabled and the correct
-        * labels receive a CSS class plus hidden text for screen readers.
-        */}
+      {/* Revealing answers disables changes and marks the remapped correct choices. */}
       <section
         id="exercise-questions" className="section questions-section"
         aria-label="Practice questions" hidden={!showQuestions}
       >
-        {exercise.questions.map((question, questionIndex) => (
+        {questions.map((question, questionIndex) => (
           <fieldset key={questionIndex}>
             <legend>{questionIndex + 1}. {question.prompt}</legend>
             {question.choices.map((choice, choiceIndex) => {
               const id = `answer-${questionIndex}-${choiceIndex}`
+              // correctChoice was remapped when this question's choices were shuffled.
               const correct = showAnswers && question.correctChoice === choiceIndex
               return (
                 <div className="form-control" key={choiceIndex}>
@@ -181,6 +138,7 @@ export default function ExerciseView({
                     type="radio" id={id} name={`question-${questionIndex}`}
                     checked={answers[questionIndex] === choiceIndex}
                     disabled={showAnswers}
+                    // Replace only this question's selection, preserving all others.
                     onChange={() => setAnswers(current => current.map((answer, index) =>
                       index === questionIndex ? choiceIndex : answer))}
                   />
@@ -200,7 +158,7 @@ export default function ExerciseView({
             aria-pressed={showAnswers} onClick={() => setShowAnswers(value => !value)}
           >{answersButtonLabel}</button>
           <button
-            type="button" className="copy-button"
+            type="button"
             title="Copy Questions"
             disabled={copying} onClick={() => void copyQuestions()}
           >Copy Questions</button>
@@ -208,14 +166,11 @@ export default function ExerciseView({
         {copyError && <p role="alert" className="error">{copyError}</p>}
       </section>
 
-      {/*
-        * Source section. The ternary operator (condition ? a : b) displays the
-        * sources when any exist, otherwise a fallback message.
-        */}
       <section
         id="exercise-source" className="section source-section"
         aria-label="Source links" hidden={!showSource}
       >
+        {/* Keep source notes usable whether they contain URLs or plain text. */}
         {exercise.sources.length
           ? exercise.sources.map((source, index) => <p key={index}><SourceText text={source} /></p>)
           : <p>No source was provided.</p>}

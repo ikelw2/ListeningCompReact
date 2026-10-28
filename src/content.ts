@@ -221,6 +221,31 @@ export function errorMessage(error: unknown): string {
 }
 
 /*
+ * Shuffle each question's choices without changing the source exercise.
+ * Tracking the original indexes allows the answer key to follow the correct
+ * choice even when two choices contain identical text.
+ */
+export function shuffleAnswerChoices(
+  questions: Question[],
+  random: () => number = Math.random,
+): Question[] {
+  return questions.map(question => {
+    const choices = question.choices.map((choice, originalIndex) => ({ choice, originalIndex }))
+    for (let index = choices.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(random() * (index + 1))
+      const current = choices[index]
+      choices[index] = choices[swapIndex]
+      choices[swapIndex] = current
+    }
+    return {
+      ...question,
+      choices: choices.map(entry => entry.choice),
+      correctChoice: choices.findIndex(entry => entry.originalIndex === question.correctChoice),
+    }
+  })
+}
+
+/*
  * Create the plain-text version of an exercise copied by the Copy button.
  *
  * The result begins with "(L)" and the source links, followed by numbered

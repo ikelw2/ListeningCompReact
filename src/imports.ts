@@ -1,3 +1,8 @@
+/*
+ * This module validates imported JSON/MP3 files and persists them in IndexedDB.
+ * A shared filename basename is the storage key that pairs lesson and audio
+ * files; it is independent of the exercise ID inside the JSON.
+ */
 import { parseExercise } from './content'
 import type { Exercise } from './content'
 
@@ -8,11 +13,13 @@ export type ImportKind = 'json' | 'audio'
 
 export interface ImportedExercise {
   id: string
+  // Parsed lesson data is kept in memory so rendering does not reparse the file.
   exercise?: Exercise
   json?: File
   audio?: File
 }
 
+// IndexedDB stores the original files; parsed Exercise objects are reconstructed on load.
 interface StoredExercise {
   id: string
   json?: File
@@ -20,6 +27,7 @@ interface StoredExercise {
 }
 
 function requestResult<T>(request: IDBRequest<T>): Promise<T> {
+  // Convert IndexedDB's event-based request API into a Promise for async/await.
   return new Promise((resolve, reject) => {
     request.addEventListener('success', () => resolve(request.result))
     request.addEventListener('error', () =>
@@ -28,6 +36,7 @@ function requestResult<T>(request: IDBRequest<T>): Promise<T> {
 }
 
 function transactionComplete(transaction: IDBTransaction): Promise<void> {
+  // A successful request is not enough; writes are durable only after completion.
   return new Promise((resolve, reject) => {
     transaction.addEventListener('complete', () => resolve())
     transaction.addEventListener('abort', () =>
@@ -41,6 +50,7 @@ async function openDatabase(): Promise<IDBDatabase> {
   if (!globalThis.indexedDB) throw new Error('This browser does not support IndexedDB.')
   const request = indexedDB.open(databaseName, 1)
   request.addEventListener('upgradeneeded', () => {
+    // This callback creates the schema only for a new database or future upgrade.
     if (!request.result.objectStoreNames.contains(storeName)) {
       request.result.createObjectStore(storeName, { keyPath: 'id' })
     }
@@ -49,6 +59,7 @@ async function openDatabase(): Promise<IDBDatabase> {
 }
 
 async function parseStoredExercise(stored: StoredExercise): Promise<ImportedExercise> {
+  // Audio-only records require no parsing and remain valid partial imports.
   if (!stored.json) return stored
   let data: unknown
   try {
@@ -67,6 +78,7 @@ export async function loadImportedExercises(): Promise<ImportedExercise[]> {
       transaction.objectStore(storeName).getAll() as IDBRequest<StoredExercise[]>,
     )
     await transactionComplete(transaction)
+    // Revalidate stored JSON so corrupt or obsolete records fail explicitly.
     return Promise.all(records.map(parseStoredExercise))
   } finally {
     database.close()
@@ -88,14 +100,17 @@ export async function prepareExerciseImport(
   file: File,
   kind: ImportKind,
 ): Promise<ImportedExercise> {
+  // Use the selected drop zone, not the browser-provided MIME type, as the intent.
   const expectedExtension = kind === 'json' ? '.json' : '.mp3'
   if (!file.name.toLowerCase().endsWith(expectedExtension)) {
     throw new Error(`Choose one ${expectedExtension.toUpperCase().slice(1)} file.`)
   }
+  // Files such as lesson.json and lesson.mp3 merge under the "lesson" key.
   const basename = file.name.slice(0, -expectedExtension.length)
   if (!basename) throw new Error(`The ${expectedExtension} file must have a filename.`)
   if (kind === 'audio') return { id: basename, audio: file }
 
+  // Validate JSON before opening a write transaction so invalid files are never saved.
   let data: unknown
   try {
     data = JSON.parse(await file.text())
@@ -121,6 +136,7 @@ export async function importExerciseFile(
     const existing = await requestResult(
       store.get(prepared.id) as IDBRequest<StoredExercise | undefined>,
     )
+    // Replace only the imported half and retain its matching JSON or audio partner.
     const stored = {
       ...existing,
       id: prepared.id,
@@ -129,6 +145,7 @@ export async function importExerciseFile(
     }
     store.put(stored satisfies StoredExercise)
     await transactionComplete(transaction)
+    // Return a render-ready record while keeping only files in persistent storage.
     return {
       ...stored,
       exercise: prepared.exercise

@@ -11,7 +11,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  contentUrl, fetchJson, parseExercise, parseIndex, questionsForCopy,
+  contentUrl, fetchJson, parseExercise, parseIndex, questionsForCopy, shuffleAnswerChoices,
 } from './content'
 import { prepareExerciseImport } from './imports'
 
@@ -162,6 +162,34 @@ describe('static hosting and fetching', () => {
 })
 
 describe('presentation and copy', () => {
+  it('shuffles choices and moves the answer key with the correct choice', () => {
+    const questions = [{
+      prompt: 'Choose B',
+      choices: ['A', 'B', 'C'],
+      correctChoice: 1,
+    }]
+
+    const shuffled = shuffleAnswerChoices(questions, () => 0)
+
+    expect(shuffled).toEqual([{
+      prompt: 'Choose B',
+      choices: ['B', 'C', 'A'],
+      correctChoice: 0,
+    }])
+    expect(questions[0].choices).toEqual(['A', 'B', 'C'])
+    expect(questions[0].correctChoice).toBe(1)
+  })
+
+  it('tracks the correct choice by position when choice text is duplicated', () => {
+    const shuffled = shuffleAnswerChoices([{
+      prompt: 'Choose the second A',
+      choices: ['A', 'A', 'B'],
+      correctChoice: 1,
+    }], () => 0)
+
+    expect(shuffled[0].correctChoice).toBe(0)
+  })
+
   it('copies the original message shape without markup, answers, or transcript', () => {
     expect(questionsForCopy(exercise)).toBe(
       '(L) https://example.org/source\n\n1. Where?\n\nA. Riga\nB. Paris\n',
