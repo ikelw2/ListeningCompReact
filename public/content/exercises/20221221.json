@@ -1,6 +1,8 @@
 {
   "id": "20221221",
   "mediaUrl": "media/20221221.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://www.youtube.com/watch?v=63gk9ch5Cos"
   ],

@@ -1,6 +1,8 @@
 {
   "id": "20230120",
   "mediaUrl": "media/20230120.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://ru.euronews.com/2023/01/19/france-strike"
   ],

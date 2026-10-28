@@ -47,6 +47,9 @@ print an experimental-feature warning.
   selection. There is no score or submission.
 - Answer choices are shuffled once when a lesson loads. The answer key follows
   the correct choice, and copied questions use the same displayed order. There is no score or submission.
+- The gray import panel collapses to its top controls when a saved exercise has
+  both lesson JSON and audio. Choosing the default option or a partial exercise
+  expands the panel again. There is no score or submission.
 - **Transcript** displays paired Russian/English paragraphs above the questions.
   **Source** displays links beneath the questions.
 - Copy sends sources, questions, and choices to the clipboard, not answers or
@@ -69,6 +72,9 @@ Each exercise has:
 
 - `id`: matching index ID.
 - `mediaUrl`: `media/{id}.mp3`, relative to the content directory.
+- `language`: BCP 47 language tag for the transcript, such as `ru`, `ja`, or
+  `ar`.
+- `translationLanguage`: BCP 47 language tag for the translation, such as `en`.
 - `sources`: original source strings, including explanatory text where present.
   HTTP(S) URLs within these strings become links.
 - `questions`: `prompt`, `choices`, and zero-based `correctChoice`.
@@ -76,7 +82,11 @@ Each exercise has:
 
 Questions, choices, transcripts, and translations are plain text. HTML-like
 formatting tags are rejected during validation and are never injected into the
-page. Original wording, answer keys, source notes, and audio are preserved;
+page. Language tags are applied to the rendered text for accessibility, and
+text direction is detected automatically for left-to-right and right-to-left
+scripts. An invalid or missing language tag is reported in the browser console
+and replaced with `und` (undetermined) without preventing the lesson from
+loading. Original wording, answer keys, source notes, and audio are preserved;
 this migration does not fact-check them.
 
 To test content in the app, manually import an exercise JSON file and its

@@ -1,6 +1,8 @@
 {
   "id": "20230106",
   "mediaUrl": "media/20230106.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://replay.lsm.lv/ru/statja/ltv/278599/gatis-truksnis-lisilsia-posta-mera-iurmaly"
   ],

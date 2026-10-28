@@ -32,12 +32,17 @@ const summary = {
 const exercise = {
   id: '20241103',
   mediaUrl: 'media/20241103.mp3',
+  language: 'ru',
+  translationLanguage: 'en',
   sources: ['https://example.org/source'],
   questions: [{ prompt: 'Where?', choices: ['Riga', 'Paris'], correctChoice: 1 }],
   paragraphs: [{ transcript: 'Original', translation: 'Translation' }],
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 
 /*
  * Tests for parseIndex: newest-first sorting, empty lists, duplicate IDs, and
@@ -97,6 +102,27 @@ describe('exercise validation', () => {
       })),
     }
     expect(parseExercise(many, exercise.id).questions).toHaveLength(7)
+  })
+
+  it('canonicalizes valid transcript language metadata', () => {
+    expect(parseExercise({
+      ...exercise, language: 'zh-hans', translationLanguage: 'en-us',
+    }).language).toBe('zh-Hans')
+    expect(parseExercise({
+      ...exercise, language: 'zh-hans', translationLanguage: 'en-us',
+    }).translationLanguage).toBe('en-US')
+  })
+
+  it('reports invalid language metadata and loads it as undetermined', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const parsed = parseExercise({
+      ...exercise, language: 'not_a_language', translationLanguage: '',
+    })
+
+    expect(parsed.language).toBe('und')
+    expect(parsed.translationLanguage).toBe('und')
+    expect(consoleError).toHaveBeenCalledTimes(2)
+    expect(consoleError).toHaveBeenCalledWith(expect.stringContaining('BCP 47'))
   })
 })
 

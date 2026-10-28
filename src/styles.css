@@ -51,13 +51,20 @@ select {
 }
 
 .top-panel {
+  margin: 0 -8px 1em;
+  padding: 2px 8px 8px;
+  background: var(--color-adminbutton-darkgray);
+}
+
+.top-panel-summary {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 -8px 1em;
-  padding: 2px 8px 8px;
-  background: var(--color-adminbutton-darkgray);
+}
+
+.top-panel-details {
+  overflow: hidden;
 }
 
 .display-controls input[type="range"] {
@@ -66,11 +73,6 @@ select {
 
 .display-controls input {
   accent-color: var(--color-secondary);
-}
-
-.top-panel > .drop-zone-group,
-.top-panel > p {
-  flex-basis: 100%;
 }
 
 button {

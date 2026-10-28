@@ -1,6 +1,8 @@
 {
   "id": "20230127",
   "mediaUrl": "media/20230127.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://www.youtube.com/watch?v=lOHKv8Vo4w0",
     "https://ru.euronews.com/2023/01/27/meduza-is-undesirable-in-russia"

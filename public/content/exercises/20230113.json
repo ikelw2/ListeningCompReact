@@ -1,6 +1,8 @@
 {
   "id": "20230113",
   "mediaUrl": "media/20230113.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://ru.euronews.com/2023/01/13/ru-france-no-jail-for-the-hunter-killer"
   ],

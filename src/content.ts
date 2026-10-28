@@ -33,6 +33,8 @@ export interface Question {
 export interface Exercise {
   id: string
   mediaUrl: string
+  language: string
+  translationLanguage: string
   sources: string[]
   questions: Question[]
   paragraphs: { transcript: string; translation: string }[]
@@ -93,6 +95,21 @@ function lessonText(value: unknown, label: string): string {
     throw new Error(`${label} does not support HTML formatting.`)
   }
   return result
+}
+
+function languageTag(value: unknown, label: string): string {
+  if (typeof value === 'string' && value.trim()) {
+    try {
+      const canonical = Intl.getCanonicalLocales(value)[0]
+      if (canonical) return canonical
+    } catch {
+      // Report the consistent non-fatal validation error below.
+    }
+  }
+  console.error(
+    `${label} must be a valid BCP 47 language tag; loading the lesson with "und" instead.`,
+  )
+  return 'und'
 }
 
 /*
@@ -178,6 +195,8 @@ export function parseExercise(value: unknown, expectedId?: string): Exercise {
   return {
     id: exerciseId,
     mediaUrl,
+    language: languageTag(data.language, 'Language'),
+    translationLanguage: languageTag(data.translationLanguage, 'Translation language'),
     sources: array(data.sources, 'sources').map(source => text(source, 'Source')),
     questions: nonemptyArray(data.questions, 'questions').map((item, index) => {
       const question = record(item, `Question ${index + 1}`)

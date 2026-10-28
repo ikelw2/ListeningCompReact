@@ -1,6 +1,8 @@
 {
   "id": "20230116",
   "mediaUrl": "media/20230116.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://www.1tv.ru/news/2019-05-20/365383-sbornaya_rossii_po_hokkeyu_na_chm_oderzhala_shestuyu_pobedu_podryad"
   ],

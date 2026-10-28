@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@wavesurfer/react": "^1.0.12",
+    "framer-motion": "^14.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "wavesurfer.js": "^8.0.3"

@@ -114,8 +114,14 @@ export default function ExerciseView({
       >
         {exercise.paragraphs.map((paragraph, index) => (
           <div className="transcript-row" key={index}>
-            <div lang="ru">{paragraph.transcript}</div>
-            <div className="translation-column" lang="en">{paragraph.translation}</div>
+            <div lang={exercise.language} dir="auto">{paragraph.transcript}</div>
+            <div
+              className="translation-column"
+              lang={exercise.translationLanguage}
+              dir="auto"
+            >
+              {paragraph.translation}
+            </div>
           </div>
         ))}
       </section>

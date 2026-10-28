@@ -1,6 +1,8 @@
 {
   "id": "20241030",
   "mediaUrl": "media/20241030.mp3",
+  "language": "ru",
+  "translationLanguage": "en",
   "sources": [
     "https://smotrim.ru/audio/2805020"
   ],
